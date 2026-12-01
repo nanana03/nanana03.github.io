@@ -55,7 +55,8 @@ a { color: var(--color-accent); }
 <ul><li><strong>アカウント登録はありません。</strong> メールアドレス・電話番号・氏名は、一切お預かりしません。</li></ul>
 <h2>2. 位置情報について</h2>
 <ul><li>本アプリは、近くのバス停を見つけるために位置情報を使います。位置情報を使うのは「バス停をさがす」の画面を開いているときだけです（「使用中のみ」の許可）。画面を閉じている間や、アプリを使っていない間には使いません。</li>
-<li><strong>いまいる場所の緯度・経度は、端末の外に送りません。</strong> 近くのバス停は、次の 4 の「時刻表のデータ」の中から端末の中で探します。</li>
+<li><strong>いまいる場所の緯度・経度そのものは、運営にも GitHub にも送りません。</strong> 近くのバス停は、次の 4 の「時刻表のデータ」の中から端末の中で探します。</li>
+<li>ただし、地図を表示すると、表示している範囲が地図のサービス（5 に書きます）に伝わります。</li>
 <li>本アプリは、いまいる場所を保存しません。</li></ul>
 <h2>3. 端末の中にだけ保存されるもの</h2>
 <div class="table"><table><thead><tr><th>端末の中だけ</th><th>内容</th></tr></thead><tbody>
@@ -71,11 +72,18 @@ a { color: var(--color-accent); }
 <tr><td>しまった時刻表が古くなったとき（残りがおよそ 2 か月を切ったとき）</td><td>しまったバス停のある区切りの新しい時刻表</td><td>同上</td></tr>
 </tbody></table></div>
 <p>この通信には GitHub 社のプライバシーに関する定め（<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHub 一般プライバシーステートメント</a>）が適用されます。運営は、GitHub に残る通信の記録を見たり集めたりしていません。</p>
-<h2>5. 広告・アクセス解析・課金について</h2>
+<h2>5. 地図の表示について</h2>
+<p>「バス停をさがす」「どちらへ行きますか？」「くわしく」の画面では、バス停の場所を地図で示します。地図の絵は、次のサービスから取ります。</p>
+<div class="table"><table><thead><tr><th>端末</th><th>地図のサービス</th><th>伝わること</th></tr></thead><tbody>
+<tr><td>iPhone</td><td>Apple のマップ</td><td>表示している範囲と、IP アドレスなど通信に必要な情報（<a href="https://www.apple.com/jp/legal/privacy/data/ja/apple-maps/">Apple マップとプライバシー</a>）</td></tr>
+<tr><td>Android</td><td>Google マップ（Maps SDK for Android）</td><td>表示している範囲と、IP アドレス・端末の情報など（<a href="https://policies.google.com/privacy?hl=ja">Google プライバシー ポリシー</a>）</td></tr>
+</tbody></table></div>
+<p>地図には、いまいる所を緑の点で示しますが、その位置はアプリが地図の上に描いているもので、地図のサービスに送ってはいません。</p>
+<h2>6. 広告・アクセス解析・課金について</h2>
 <ul><li>本アプリに<strong>広告はありません</strong>。</li><li><strong>アクセス解析（アナリティクス）は入れていません。</strong> 利用状況を追跡する仕組みは組み込んでいません。</li><li>本アプリは無料で、アプリ内課金はありません。</li></ul>
-<h2>6. ポリシーの変更</h2>
+<h2>7. ポリシーの変更</h2>
 <p>必要に応じて本ポリシーを変更することがあります。重要な変更があった場合は、このページの最終更新日を改めます。</p>
-<h2>7. お問い合わせ</h2>
+<h2>8. お問い合わせ</h2>
 <p><a href="mailto:nanana03info@gmail.com">nanana03info@gmail.com</a></p>
 </main>
 </body>
