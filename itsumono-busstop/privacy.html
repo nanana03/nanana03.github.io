@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プライバシーポリシー — いつものバス停</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F7F5F0">
+<style>
+/* いつものバス停の色（アプリ app/App.js の C と同じ・明るい地）。高齢の方が読むので本文は大きめ。作りはミチボシ（../michiboshi/）の法務ページと同じ */
+:root {
+  --color-paper: #F7F5F0; --color-surface: #FFFFFF; --color-ink: #161616; --color-sub: #4A4A4A;
+  --color-line: #D9D5CC; --color-accent: #1D5E8C; --color-soft: #EAF1F7;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --gutter: clamp(16px, 4vw, 32px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: 1.08rem; line-height: 1.9; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+a { color: var(--color-accent); }
+.back { max-width: 760px; margin: 0 auto; padding: 20px var(--gutter) 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.back a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-sub); text-decoration: none; font-size: 0.95rem; margin-right: 12px; }
+.back a:hover, .back a[aria-current] { color: var(--color-accent); text-decoration: underline; }
+.back .mark { color: var(--color-ink); font-weight: 700; font-size: 1.05rem; }
+.legal { max-width: 760px; margin: 20px auto 56px; padding: 32px var(--gutter); background: var(--color-surface);
+  border-radius: 20px; border: 1px solid var(--color-line); }
+@media (min-width: 48rem) { .legal { padding: 56px; } }
+.legal h1 { font-size: clamp(1.45rem, 1.15rem + 1.3vw, 1.95rem); line-height: 1.35; margin: 0; padding-bottom: 12px;
+  border-bottom: 3px solid var(--color-accent); overflow-wrap: anywhere; }
+.legal h2 { font-size: 1.12rem; margin: 2.2em 0 0.4em; padding: 6px 12px; background: var(--color-paper); border-left: 4px solid var(--color-accent); border-radius: 0; }
+.legal ul, .legal ol { padding-left: 1.4em; }
+.legal ol li::marker { font-weight: 700; }
+.legal li { margin: 0.45em 0; }
+.legal li::marker { color: var(--color-accent); }
+.legal .updated { color: var(--color-sub); font-size: 0.92rem; }
+.legal strong { background: var(--color-soft); padding: 0 3px; border-radius: 3px; }
+.legal .table { overflow-x: auto; }
+.legal table { border-collapse: collapse; width: 100%; font-size: 0.95rem; margin: 0.6em 0; }
+.legal th, .legal td { border: 1px solid var(--color-line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.legal th { background: var(--color-paper); }
+</style>
+</head>
+<body>
+<nav class="back" aria-label="いつものバス停">
+  <a class="mark" href="support.html">いつものバス停</a>
+  <span><a href="support.html">サポート</a><a href="privacy.html" aria-current="page">プライバシーポリシー</a><a href="terms.html">利用規約</a></span>
+</nav>
+<main class="legal">
+<h1>プライバシーポリシー — いつものバス停</h1>
+<p class="updated">最終更新日：2026年12月1日</p>
+<p>「いつものバス停」（以下「本アプリ」）は、よく使うバス停の時刻表をスマホにしまっておき、つぎのバスの時刻を大きく出すアプリです（iPhone・Android）。</p>
+<h2>1. アカウントについて</h2>
+<ul><li><strong>アカウント登録はありません。</strong> メールアドレス・電話番号・氏名は、一切お預かりしません。</li></ul>
+<h2>2. 位置情報について</h2>
+<ul><li>本アプリは、近くのバス停を見つけるために位置情報を使います。位置情報を使うのは「バス停をさがす」の画面を開いているときだけです（「使用中のみ」の許可）。画面を閉じている間や、アプリを使っていない間には使いません。</li>
+<li><strong>いまいる場所の緯度・経度は、端末の外に送りません。</strong> 近くのバス停は、次の 4 の「時刻表のデータ」の中から端末の中で探します。</li>
+<li>本アプリは、いまいる場所を保存しません。</li></ul>
+<h2>3. 端末の中にだけ保存されるもの</h2>
+<div class="table"><table><thead><tr><th>端末の中だけ</th><th>内容</th></tr></thead><tbody>
+<tr><td>しまったバス停</td><td>バス停の名前と位置、選んだ行き先、そのバス停の時刻表の写しと出典、しまった日時</td></tr>
+<tr><td>文字の大きさ</td><td>「ふつう」「大きい」「とても大きい」のどれか</td></tr>
+</tbody></table></div>
+<ul><li>しまったバス停は「くわしく」の画面の「このバス停を消す」で消せます。</li><li>本アプリを削除すると、これらはすべて消えます。</li></ul>
+<h2>4. 時刻表のデータを取るときの通信について</h2>
+<p>時刻表のデータは、運営が GitHub Pages（GitHub 社のサービス）に置いています。本アプリは、次のときにだけ、そこからデータを取ります。</p>
+<div class="table"><table><thead><tr><th>いつ</th><th>取るもの</th><th>GitHub に伝わること</th></tr></thead><tbody>
+<tr><td>「バス停をさがす」を開いたとき</td><td>いまいる場所のまわり（約 15km 四方）のバス停の一覧</td><td>どの範囲の一覧を取ったか（約 5km 四方の区切りで 9 つ）と、IP アドレスなど通信に必要な情報</td></tr>
+<tr><td>バス停をしまうとき</td><td>そのバス停のある区切り（約 5km 四方）の時刻表と、出典の一覧</td><td>どの区切りの時刻表を取ったかと、IP アドレスなど通信に必要な情報</td></tr>
+<tr><td>しまった時刻表が古くなったとき（残りがおよそ 2 か月を切ったとき）</td><td>しまったバス停のある区切りの新しい時刻表</td><td>同上</td></tr>
+</tbody></table></div>
+<p>この通信には GitHub 社のプライバシーに関する定め（<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHub 一般プライバシーステートメント</a>）が適用されます。運営は、GitHub に残る通信の記録を見たり集めたりしていません。</p>
+<h2>5. 広告・アクセス解析・課金について</h2>
+<ul><li>本アプリに<strong>広告はありません</strong>。</li><li><strong>アクセス解析（アナリティクス）は入れていません。</strong> 利用状況を追跡する仕組みは組み込んでいません。</li><li>本アプリは無料で、アプリ内課金はありません。</li></ul>
+<h2>6. ポリシーの変更</h2>
+<p>必要に応じて本ポリシーを変更することがあります。重要な変更があった場合は、このページの最終更新日を改めます。</p>
+<h2>7. お問い合わせ</h2>
+<p><a href="mailto:nanana03info@gmail.com">nanana03info@gmail.com</a></p>
+</main>
+</body>
+</html>
