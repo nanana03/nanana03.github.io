@@ -49,7 +49,7 @@ a { color: var(--color-accent); }
 </nav>
 <main class="legal">
 <h1>プライバシーポリシー — いつものバス停</h1>
-<p class="updated">最終更新日：2026年12月1日</p>
+<p class="updated">最終更新日：2026年12月3日</p>
 <p>「いつものバス停」（以下「本アプリ」）は、よく使うバス停を登録しておくと、開くだけでつぎのバスの時刻を大きく出すアプリです（iPhone・Android）。時刻表はスマホの中に入れるので、電波がなくても出ます。</p>
 <h2>1. アカウントについて</h2>
 <ul><li><strong>アカウント登録はありません。</strong> メールアドレス・電話番号・氏名は、一切お預かりしません。</li></ul>
@@ -72,6 +72,14 @@ a { color: var(--color-accent); }
 <tr><td>登録したバス停の時刻表が古くなったとき（残りがおよそ 2 か月を切ったとき）</td><td>登録したバス停のある区切りの新しい時刻表</td><td>同上</td></tr>
 </tbody></table></div>
 <p>この通信には GitHub 社のプライバシーに関する定め（<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHub 一般プライバシーステートメント</a>）が適用されます。運営は、GitHub に残る通信の記録を見たり集めたりしていません。</p>
+<h3>チャレンジ限定データの小さなサーバー（2027年3月12日まで）</h3>
+<p>国際興業・東武バス・神奈川中央交通の時刻表は、「公共交通オープンデータチャレンジ2026」のチャレンジ限定データです。決まりにより公開の置き場（GitHub Pages）には置けないため、運営が Cloudflare Workers（Cloudflare 社のサービス）に置いた小さなサーバーから取ります。</p>
+<div class="table"><table><thead><tr><th>いつ</th><th>取るもの</th><th>Cloudflare に伝わること</th></tr></thead><tbody>
+<tr><td>「バス停をさがす」を開いたとき（どこにいても）</td><td>上と同じ範囲の、3 社のバス停の一覧</td><td>どの範囲の一覧を取ったか（約 5km 四方の区切りで 9 つ）と、IP アドレスなど通信に必要な情報</td></tr>
+<tr><td>バス停を選んだとき</td><td>3 社の出典の一覧。3 社のバス停なら、その区切りの時刻表</td><td>どの区切りの時刻表を取ったかと、IP アドレスなど通信に必要な情報</td></tr>
+<tr><td>3 社のバス停を登録したとき・「くわしく」を開いたとき・時刻表を入れ替えるとき</td><td>バスの通る線と、新しい時刻表</td><td>同上</td></tr>
+</tbody></table></div>
+<p>この通信には Cloudflare 社のプライバシーに関する定め（<a href="https://www.cloudflare.com/ja-jp/privacypolicy/">Cloudflare プライバシーポリシー</a>）が適用されます。運営は、Cloudflare に残る通信の記録を見たり集めたりしていません。2027年3月13日からは、このサーバーには取りに行きません（端末に入っている 3 社の時刻表も消えます）。</p>
 <h2>5. 地図の表示について</h2>
 <p>「バス停をさがす」「どちらへ行きますか？」「くわしく」の画面では、バス停の場所を地図で示します。地図の絵は、次のサービスから取ります。</p>
 <div class="table"><table><thead><tr><th>端末</th><th>地図のサービス</th><th>伝わること</th></tr></thead><tbody>
