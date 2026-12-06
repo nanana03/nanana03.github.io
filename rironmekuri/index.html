@@ -12,7 +12,7 @@
 <!-- url-ok: https://fonts.googleapis.com  preconnect 用のオリジン（素の GET は 404） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="font-disp" data-text-from=".mincho" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&amp;display=swap&amp;text=%20%25%26%2C0123456789%3ADFHMPRacdeiklorsu%E2%88%92%E3%80%81%E3%80%82%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8D%E3%81%8F%E3%81%94%E3%81%97%E3%81%98%E3%81%99%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B8%E3%81%BE%E3%81%BF%E3%82%81%E3%82%82%E3%82%88%E3%82%8A%E3%82%8B%E3%82%92%E3%82%B7%E3%82%B8%E3%83%88%E3%83%9A%E3%83%BC%E4%B8%80%E5%85%83%E5%85%B7%E5%86%86%E5%86%8A%E5%87%BA%E5%90%88%E5%90%8C%E5%95%8F%E5%A4%96%E5%AD%97%E5%B9%B4%E6%96%99%E6%9B%B8%E6%9C%88%E6%9C%AB%E6%AE%8B%E7%84%A1%E7%90%86%E7%AB%AF%E7%B4%99%E8%A6%9A%E8%AB%96%E8%B3%AA%E8%B5%A4%E8%BE%BC%E9%9A%A0%E9%A1%8C%E9%A1%8D">
+<link id="font-disp" data-text-from=".mincho" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&amp;display=swap&amp;text=%20%25%26%2C0123456789%3ADFHMPRacdeiklorsu%E2%88%92%E3%80%81%E3%80%82%E3%81%82%E3%81%84%E3%81%86%E3%81%88%E3%81%8A%E3%81%8D%E3%81%8F%E3%81%94%E3%81%97%E3%81%98%E3%81%99%E3%81%A4%E3%81%A6%E3%81%A7%E3%81%A8%E3%81%AA%E3%81%AB%E3%81%AE%E3%81%AF%E3%81%B8%E3%81%BE%E3%81%BF%E3%82%81%E3%82%82%E3%82%88%E3%82%8A%E3%82%8B%E3%82%92%E3%82%B7%E3%82%B8%E3%83%88%E3%83%9A%E3%83%BC%E4%B8%80%E4%BB%98%E5%85%83%E5%85%B7%E5%86%86%E5%86%8A%E5%87%BA%E5%88%86%E5%8D%B0%E5%90%88%E5%90%8C%E5%95%8F%E5%A4%96%E5%AD%97%E5%B9%B4%E6%96%99%E6%9B%B8%E6%9C%88%E6%9C%AB%E6%AE%8B%E7%84%A1%E7%90%86%E7%AB%AF%E7%AE%8B%E7%B4%99%E8%87%AA%E8%A6%9A%E8%AB%96%E8%B3%AA%E8%B5%A4%E8%BE%BC%E9%9A%A0%E9%A1%8C%E9%A1%8D">
 <link rel="stylesheet" href="./tokens.css">
 <script>
 // サポートの URL（ASC に 10 言語で登録済み＝…/rironmekuri/#zh-Hans 等）を、10 言語のサポートページへ渡す。#ja と #en はこのページの中にある
@@ -145,6 +145,14 @@ body.sheet-on .ans.open { color: var(--color-shu); background: var(--color-shu-s
 .pen .gfilm { position: absolute; inset: 0; background: var(--sheet-green); opacity: 0; pointer-events: none; transition: opacity var(--dur-mid) var(--ease-out); }
 .pen.green .gfilm { opacity: 1; }
 .pen.green .mk-k { background: var(--color-k-under-green); color: transparent; }
+/* 紙に貼る付箋の見本（アプリの noteFill＝しおりの黄 #EFC523 を 0.62 の半透明に・theme.ts） */
+.pen .fusen { position: absolute; right: 4%; top: 30%; max-width: 13em; padding: 1.7em 8px 4px; background: rgba(239, 197, 35, 0.62); border-radius: 2px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); font-size: var(--text-xs); line-height: 1.5; transform: rotate(-1.5deg); }
+.pen:has(.fusen) { padding-bottom: 2.2em; }
+/* 狭い画面は付箋を本文の下へ（375px で付箋の字が本文とぶつかった）。上の端だけ最後の行にかける */
+@media (max-width: 40rem) { .pen .fusen { position: relative; display: block; width: max-content; right: auto; top: auto; margin: -0.9em 0 0 auto; } .pen:has(.fusen) { padding-bottom: var(--space-lg); } }
+/* 理論の一覧の色の札（TheoryPanel.tsx の tabS） */
+.today .tabs { margin-left: auto; display: inline-flex; gap: 3px; }
+.today .tabs i { width: 6px; height: 16px; border-radius: 1px; background: var(--c); }
 .legend { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--text-xs); color: var(--color-sub); }
 
 /* 覚え具合の見本（ScoreBar：刻み 5%・届いた区切りだけ濃く） */
@@ -256,7 +264,7 @@ body.sheet-on .ans.open { color: var(--color-shu); background: var(--color-shu-s
         <li>余白を削って大きく表示。ページ送りはスライド・フェード・なしから選べます</li>
       </ul>
     </div>
-    <aside class="margin" aria-label="欄外"><b>しおりも読みます</b>しおり（目次）のある PDF は、「問題1−1」のような理論の一覧を自動で作ります。</aside>
+    <aside class="margin" aria-label="欄外"><b>PDF の目次も読みます</b>PDF にしおり（目次）があれば、「問題1−1」のような理論の一覧を自動で作ります。</aside>
   </article>
 
   <article class="item">
@@ -273,6 +281,29 @@ body.sheet-on .ans.open { color: var(--color-shu); background: var(--color-shu-s
       </div>
     </div>
     <aside class="margin" aria-label="欄外"><b>赤い字でない語も</b>暗記マーカーで引けば、自分で選んだ語句を隠して覚えられます。</aside>
+  </article>
+
+  <article class="item">
+    <div class="body">
+      <h2 class="mincho" id="h-mark"><span class="no">問題1−3</span><span class="ph">しおりと付箋で、</span><span class="ph">自分の印を。</span></h2>
+      <p>気になるページには<span class="ans">しおり</span>を。色と短いメモを残せて、理論の一覧に色の札が付きます。一覧を「しおり」に切り替えると、しおりを挟んだページだけが並びます。</p>
+      <p>紙の上には<span class="ans">付箋</span>を。好きな所に半透明の付箋を貼って、文字を書けます。下の本文は透けて読めます。</p>
+      <div class="pen" aria-label="付箋の見本">
+        居住者とは、国内に住所を有し、又は現在まで引き続いて1年以上国内に居所を有する個人をいう。
+        <span class="fusen">「1年以上」は居所だけ。<br>住所は期間を問わない</span>
+      </div>
+      <ul>
+        <li>しおりと付箋の色は、黄・桃・青・緑の <span class="ans" style="white-space: nowrap">4 色</span></li>
+        <li>付箋は指で動かせて、右下の角を引くと幅が変わります。文字の大きさは 3 段階</li>
+      </ul>
+    </div>
+    <aside class="margin" aria-label="欄外"><b>理論の一覧（見本）</b>
+      <ol class="today">
+        <li>問題1−1　納税義務者<span class="tabs"><i style="--c: #EFC523"></i><i style="--c: #4E9FE8"></i></span></li>
+        <li>問題1−2　納税地<span class="tabs"></span></li>
+        <li>問題2−1　利子所得<span class="tabs"><i style="--c: #EE7AA5"></i></span></li>
+      </ol>
+      しおりを挟んだ理論に、その色の札が付きます。</aside>
   </article>
 </section>
 
@@ -325,6 +356,7 @@ body.sheet-on .ans.open { color: var(--color-shu); background: var(--color-shu-s
           <tr><th scope="row">取り込める本</th><td>1 冊</td><td>上限なし</td></tr>
           <tr><th scope="row">赤シート・あて定規・タイマー・覚え具合</th><td>使える</td><td>使える</td></tr>
           <tr><th scope="row">マーカーとペンの書き込み</th><td>その本の中で合わせて <span class="ans">10 ページ</span>まで</td><td>すべてのページ</td></tr>
+          <tr><th scope="row">しおりと付箋</th><td>その本の中で、それぞれ <span class="ans">10 枚</span>まで</td><td>何枚でも</td></tr>
           <tr><th scope="row">重要度 A・B・C で絞り込み</th><td>—</td><td>使える</td></tr>
         </tbody>
       </table>
@@ -359,9 +391,10 @@ body.sheet-on .ans.open { color: var(--color-shu); background: var(--color-shu-s
       <ul>
         <li>Hides the red text without re-typesetting the page. Diagrams, formulas and layout stay as printed</li>
         <li>Highlighters in 5 colors, a hide marker with a green sheet, and Apple Pencil (a stylus or your finger on Android)</li>
+        <li>Bookmarks with a color and a short memo, marked in the topic list. Translucent sticky notes you can write on, move and resize anywhere on the page</li>
         <li>Rate your mastery from 0 to 100% per topic. Today's review list, table and calendar</li>
         <li>Your PDFs and records stay on your device. No account, no ads</li>
-        <li>Free for one book. Mekuri Pro (monthly or yearly subscription) removes the limits</li>
+        <li>Free for one book (up to 10 bookmarks and 10 sticky notes). Mekuri Pro (monthly or yearly subscription) removes the limits</li>
       </ul>
       <p class="demo-note">Available on the <a href="https://apps.apple.com/app/id6829268504">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.nanabit.rironmekuri">Google Play</a>. Study materials are not included.</p>
       <details><summary>How do I import a PDF?</summary><p>Tap “Import” in Library and choose a PDF (from the Files app on iPhone and iPad, or from your device’s file picker on Android).</p></details>
