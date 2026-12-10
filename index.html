@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nanana Soft — アプリとソフトウェアの目録</title>
-<meta name="description" content="Nanana Soft が公開しているアプリとソフトウェアの一覧。iOS・Windows 向け。お問い合わせは nanana03info@gmail.com。">
+<meta name="description" content="Nanana Soft が公開しているアプリとソフトウェアの一覧。iOS・Windows・Chrome 向け。お問い合わせは nanana03info@gmail.com。">
 <meta property="og:title" content="Nanana Soft">
 <meta property="og:description" content="Nanana Soft が公開しているアプリとソフトウェアの一覧。">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
      preconnect 用のオリジン（素の GET は 404）。実際に読む css2?family=… は 200。 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="font-disp" data-text-from="h1,h2,h3,.mark,.mail,.sign,.count b" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@700;800&amp;display=swap&amp;text=%20.034679%40BFHMNPSTWZabcdefghiklmnoprstuw%C3%97%E3%81%84%E3%81%8A%E3%81%8F%E3%81%97%E3%81%9B%E3%81%AB%E3%81%AE%E3%81%B9%E3%82%81%E3%82%89%E3%82%8A%E3%82%8F%E3%82%A2%E3%82%B3%E3%82%B9%E3%82%BD%E3%83%84%E3%83%88%E3%83%95%E3%83%97%E3%83%9B%E3%83%9E%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%BC%E4%B8%8A%E4%BE%A1%E5%90%88%E5%95%8F%E5%A0%B4%E5%BC%8F%E6%8E%A8%E6%A0%AA%E7%90%86%E7%9B%B8%E7%A8%8E%E7%AE%97%E7%B6%9A%E7%B7%9A%E8%A8%88%E8%A9%95%E8%AB%96%E8%B7%AF%E9%A1%8D">
+<link id="font-disp" data-text-from="h1,h2,h3,.mark,.mail,.sign,.count b" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Murecho:wght@700;800&amp;display=swap&amp;text=%20.013469%40BCFHMNPSTWZabcdefghiklmnoprstuw%C3%97%E3%81%82%E3%81%84%E3%81%8A%E3%81%8B%E3%81%8F%E3%81%97%E3%81%9B%E3%81%A8%E3%81%AB%E3%81%AE%E3%81%B9%E3%82%81%E3%82%89%E3%82%8A%E3%82%8F%E3%82%A2%E3%82%A6%E3%82%B3%E3%82%B7%E3%82%B9%E3%82%BD%E3%83%80%E3%83%81%E3%83%84%E3%83%88%E3%83%89%E3%83%95%E3%83%97%E3%83%9B%E3%83%9C%E3%83%9E%E3%83%9F%E3%83%AA%E3%83%AB%E3%83%AC%E3%83%AD%E3%83%B3%E3%83%BC%E4%B8%8A%E4%BE%A1%E5%89%8D%E5%90%88%E5%90%8D%E5%95%8F%E5%A0%B4%E5%A4%89%E5%BC%8F%E5%BC%B5%E6%8B%A1%E6%8E%A8%E6%9B%B4%E6%A0%AA%E6%A9%9F%E7%90%86%E7%9B%B8%E7%A8%8E%E7%AE%97%E7%B6%9A%E7%B7%9A%E8%83%BD%E8%A8%88%E8%A9%95%E8%AB%96%E8%B7%AF%E9%A1%8D%EF%BC%88%EF%BC%89">
 <style>
 /* Hallmark · genre: editorial · macrostructure: Portfolio Grid · design-system: design.md
  * theme: custom tuned（light / geometric-sans / chromatic-green）· tone: austere
@@ -25,6 +25,7 @@
  *   zipshrink ＝ 社長室\開発部\ZipShrink\icon.png ／ stockvaluation ＝ 社長室\開発部\StockValuation\exe_build\app_icon.png
  *   pathlessmark ＝ Product\PathlessMark\assets\vector_src\01_explorer.png（Vector 用に撮った実画面）から印の付いたフォルダを1つ切り出し＝アイコンを持たないソフトのため
  *   picofiler ＝ Product\PicoFiler\picofiler\icons\app.png（アプリの窓と exe のアイコン・2026-10-21 Pillow で 240px webp）
+ *   dlrename ＝ Product\DlRename\tools\make_icons.py の draw_arrow_clock（拡張機能のアイコンと同じ絵・2026-12-10 余白なしの 240px webp）
  * 前回（2026-08-19 Index-First / Newsprint / N6 / Ft4）から macrostructure・nav・footer・display・accent を変えた
  * pre-emit critique: P5 H5 E5 S5 R5 V5 · motion: 入場1回（棚に置く）＋ホバー1つ
  */
@@ -121,7 +122,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .intro .aside { margin-top: var(--space-sm); max-width: 40em; color: var(--color-muted); font-size: var(--text-sm); }
 /* 件数＝それぞれの棚への入口。数字は小さな棚板に乗せる（下の棚と同じ板） */
-.intro .count { margin-top: var(--space-xl); display: flex; gap: var(--space-lg); }
+.intro .count { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-lg); }  /* 3 つ目（Chrome 拡張機能）は狭い幅で 2 段目へ回る */
 .intro .count a {
   display: flex; flex-direction: column; gap: var(--space-2xs); min-width: 7.5rem; padding-bottom: var(--space-xs);
   border-bottom: var(--board) solid var(--color-board); color: var(--color-ink); text-decoration: none;
@@ -268,6 +269,7 @@ h1, h2, h3, .statement { word-break: keep-all; overflow-wrap: anywhere; line-bre
     <nav class="count" aria-label="棚へ移動">
       <a href="#ios"><b>9</b><span>スマホアプリ</span></a>
       <a href="#windows"><b>4</b><span>Windows ソフト</span></a>
+      <a href="#chrome"><b>1</b><span>Chrome 拡張機能</span></a>
     </nav>
   </header>
 
@@ -386,6 +388,20 @@ h1, h2, h3, .statement { word-break: keep-all; overflow-wrap: anywhere; line-bre
       </li>
     </ul>
   </section>
+
+  <section class="shelf shelf--short" id="chrome" aria-labelledby="h-chrome">
+    <div class="shelf-head"><h2 id="h-chrome">Chrome 拡張機能</h2><span>公開の準備中</span></div>
+    <ul class="items">
+      <li class="item">
+        <div class="stand"><div class="obj"><img src="./img/icon-dlrename.webp" alt="あとから名前変更（ダウンロード）のアイコン（ダウンロードの矢印と時計）" width="240" height="240" loading="lazy"></div></div>
+        <div class="label">
+          <h3>あとから<wbr>名前変更<wbr>（ダウンロード）</h3>
+          <p>ダウンロードが始まると小さな窓が出て、その場で新しい名前を付けられる Chrome 拡張機能。完了した直後にその名前へ付け替えます。無料。Chrome ウェブストアで公開の準備中です。</p>
+          <p class="go"><a class="chip" href="./dlrename/"><span class="face"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.7" ry="6.4"/><path d="M1.8 6h12.4M1.8 10h12.4"/></g></svg>公式サイト</span></a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
 </main>
 
 <footer class="letter" id="contact" aria-labelledby="h-contact">
@@ -395,7 +411,7 @@ h1, h2, h3, .statement { word-break: keep-all; overflow-wrap: anywhere; line-bre
   <p>「上場株式の相続税評価額 計算ツール」については <a href="mailto:nanax.soft@gmail.com">nanax.soft@gmail.com</a> までお願いします。</p>
   <p class="sub">不具合の報告は、どの製品のどの画面で起きたかを書き添えていただけると、こちらで再現しやすくなります。</p>
   <p class="sign">Nanana Soft</p>
-  <p class="colophon">個人事業（日本）。掲載しているのは公開済みの製品のみで、各ストアの表記が正です。</p>
+  <p class="colophon">個人事業（日本）。掲載しているのは公開済みの製品と、「公開の準備中」と書いた製品です。各ストアの表記が正です。</p>
 </footer>
 </div>
 
