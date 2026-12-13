@@ -22,7 +22,7 @@
 <style>
 /* Hallmark · genre: editorial（utilitarian）· macrostructure: Narrative Workflow · design-system: dlrename/design.md
  * theme: studied-DNA（source: 拡張機能の popup.html の色）· axes: light（dark は popup の暗い色）/ grotesk-sans（等幅と組む）/ cool（accent #1a5fb4）
- * nav: N12 banner + retract（帯＝公開の準備中）· footer: Ft4 dense colophon · hero: H2 split · stages: F4（1・2・3）
+ * nav: N12 banner + retract（帯＝ストアへの案内）· footer: Ft4 dense colophon · hero: H2 split · stages: F4（1・2・3）
  * enrichment: 実物のみ＝本物の popup を見本データで撮った画面（tools/store_shots.py --popups）とアイコン。作り物の窓枠は描かない
  * 同じサイトの直近（michiboshi＝Photographic / N10 / Ft1 / dark、rironmekuri＝Marquee / N9 / Ft5 / serif、
  *   picofiler＝Workbench / N3 / Ft2 / geometric-sans）から、構成・ナビ・奥付・見出しの書体を変えた
@@ -104,6 +104,7 @@ b { font-weight: 700; }
   padding-inline: var(--space-sm) var(--banner-h); background: var(--color-band); color: var(--color-band-ink); font-size: clamp(0.75rem, 3.5vw, 0.875rem); position: relative; }
 @media (min-width: 30rem) { .nav__banner { padding-inline: var(--banner-h); } }
 .nav__banner p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nav__banner a { margin-left: var(--space-sm); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
 .nav__x { position: absolute; right: var(--space-2xs); top: 0; width: var(--banner-h); height: var(--banner-h); border: 0; background: transparent;
   color: inherit; font: inherit; font-size: var(--text-lg); line-height: 1; cursor: pointer; border-radius: var(--radius-sm); }
 .nav__bar { height: var(--bar-h); background: var(--color-paper); border-bottom: var(--hair); }
@@ -274,6 +275,6 @@ html.js .stage.is-in { opacity: 1; transform: none; }
 <p>Nanana Soft — <a href="mailto:nanana03info@gmail.com">nanana03info@gmail.com</a></p>
 </section>
 </div></main>
-<footer class="foot"><div class="wrap"><p>あとから名前変更（ダウンロード）1.1.0。Chrome 116 以上。作っているのは Nanana Soft です。ご質問・不具合のお知らせは nanana03info@gmail.com へ。</p><p class="foot__links"><a href="privacy.html">プライバシーポリシー</a><a href="https://nanana03.github.io/">Nanana Soft のトップ</a><a href="mailto:nanana03info@gmail.com">メールを書く</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>あとから名前変更（ダウンロード）1.1.1。Chrome 116 以上。作っているのは Nanana Soft です。ご質問・不具合のお知らせは nanana03info@gmail.com へ。</p><p class="foot__links"><a href="https://chromewebstore.google.com/detail/rename-later-downloads/cgipnegfknbjiakmgpecememilgekfnn">Chrome ウェブストア</a><a href="privacy.html">プライバシーポリシー</a><a href="https://nanana03.github.io/">Nanana Soft のトップ</a><a href="mailto:nanana03info@gmail.com">メールを書く</a></p></div></footer>
 </body>
 </html>

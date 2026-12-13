@@ -17,12 +17,12 @@
      preconnect 用のオリジン（素の GET は 404）。実際に読む css2?family=… は 200。 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@700&amp;display=swap&amp;text=%20%2C-.123%3FACDFHIKLNOQRSTWabcdefghiklmnoprstuvwxy%E2%80%99">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@700&amp;display=swap&amp;text=%20%2C-.123%3FACDFGHIKLNOQRSTWabcdefghiklmnoprstuvwxy%E2%80%99">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap">
 <style>
 /* Hallmark · genre: editorial（utilitarian）· macrostructure: Narrative Workflow · design-system: dlrename/design.md
  * theme: studied-DNA（source: 拡張機能の popup.html の色）· axes: light（dark は popup の暗い色）/ grotesk-sans（等幅と組む）/ cool（accent #1a5fb4）
- * nav: N12 banner + retract（帯＝公開の準備中）· footer: Ft4 dense colophon · hero: H2 split · stages: F4（1・2・3）
+ * nav: N12 banner + retract（帯＝ストアへの案内）· footer: Ft4 dense colophon · hero: H2 split · stages: F4（1・2・3）
  * enrichment: 実物のみ＝本物の popup を見本データで撮った画面（tools/store_shots.py --popups）とアイコン。作り物の窓枠は描かない
  * 同じサイトの直近（michiboshi＝Photographic / N10 / Ft1 / dark、rironmekuri＝Marquee / N9 / Ft5 / serif、
  *   picofiler＝Workbench / N3 / Ft2 / geometric-sans）から、構成・ナビ・奥付・見出しの書体を変えた
@@ -104,6 +104,7 @@ b { font-weight: 700; }
   padding-inline: var(--space-sm) var(--banner-h); background: var(--color-band); color: var(--color-band-ink); font-size: clamp(0.75rem, 3.5vw, 0.875rem); position: relative; }
 @media (min-width: 30rem) { .nav__banner { padding-inline: var(--banner-h); } }
 .nav__banner p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nav__banner a { margin-left: var(--space-sm); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
 .nav__x { position: absolute; right: var(--space-2xs); top: 0; width: var(--banner-h); height: var(--banner-h); border: 0; background: transparent;
   color: inherit; font: inherit; font-size: var(--text-lg); line-height: 1; cursor: pointer; border-radius: var(--radius-sm); }
 .nav__bar { height: var(--bar-h); background: var(--color-paper); border-bottom: var(--hair); }
@@ -231,7 +232,7 @@ html.js .stage.is-in { opacity: 1; transform: none; }
 </head>
 <body>
 <header class="nav" id="nav">
-  <div class="nav__banner" id="banner"><p><b>Coming soon</b> to the Chrome Web Store</p><button class="nav__x" id="banner-x" type="button" aria-label="Dismiss">&times;</button></div>
+  <div class="nav__banner" id="banner"><p><b>On the Chrome Web Store</b><a href="https://chromewebstore.google.com/detail/rename-later-downloads/cgipnegfknbjiakmgpecememilgekfnn">Get it</a></p><button class="nav__x" id="banner-x" type="button" aria-label="Dismiss">&times;</button></div>
   <div class="nav__bar"><div class="wrap nav__in">
     <a class="brand" href="#top"><img src="./img/icon.png" alt="" width="28" height="28">Rename Later</a>
     <nav class="nav__links" aria-label="On this page"><a href="#flow">How it works</a><a href="#settings">Settings</a><a href="#faq">FAQ</a><a href="#donate">Donate</a></nav>
@@ -244,7 +245,7 @@ html.js .stage.is-in { opacity: 1; transform: none; }
     <h1>Name the file while it’s still downloading.</h1>
     <p class="rename" aria-label="document (3).pdf becomes invoice-2026-12.pdf"><span class="old">document (3).pdf</span><span class="to" aria-hidden="true">→</span><span class="new">invoice-2026-12.pdf</span></p>
     <p class="lede">“I should have named that differently” usually comes to mind after the download has started. Rename Later (Downloads) is a Chrome extension that lets you type a new name for a file while it is still coming down. The name is applied right after the download finishes.</p>
-    <p class="status"><a class="go" href="#flow">See how it works ↓</a><span>Free. Being prepared for the Chrome Web Store.</span></p>
+    <p class="status"><a class="go" href="https://chromewebstore.google.com/detail/rename-later-downloads/cgipnegfknbjiakmgpecememilgekfnn">Get it on the Chrome Web Store ↗</a><a class="go" href="#flow">See how it works ↓</a><span>Free. Needs Chrome 116 or later.</span></p>
   </div>
   <figure class="shot"><img src="./img/en-typing.webp" alt="The extension’s small window. The name field for document (3).pdf holds “invoice-2026-12” with a “Set name” button; the row below is already set and reads “Will be renamed to video-editor-2026.zip when finished”" width="440" height="218" fetchpriority="high"><figcaption>The real window, opening under the toolbar icon.</figcaption></figure>
 </div></section>
@@ -266,7 +267,7 @@ html.js .stage.is-in { opacity: 1; transform: none; }
 <section class="wrap" id="faq"><div class="faq"><h2>Questions</h2><details><summary>What if I don’t want to rename a file?</summary><p>Do nothing. The window closes after a few seconds and the file keeps its original name.</p></details><details><summary>Can I stop the window from opening by itself?</summary><p>Yes. Click the gear at the top right of the window and turn off “Show this window automatically when a download starts”. You can open it any time by clicking the icon.</p></details><details><summary>What happens to Chrome’s own download display?</summary><p>It stays as it is. It is hidden only if you turn on “Hide Chrome’s own download button and bubble”, and it comes back when you turn that off.</p></details><details><summary>Are file names or contents sent anywhere?</summary><p>No. The extension makes no network requests to the developer or to any third party. See the <a href="privacy.html#en">privacy policy</a>.</p></details><details><summary>Does it cost anything?</summary><p>No. Every feature is free. Donations are optional and change nothing about what the extension does.</p></details></div></section>
 <section class="wrap" id="donate"><div class="donate"><h2>Free. If you like it, you can support it</h2><p>This extension is free and has no ads. If it is useful to you, a donation is welcome. It is never required, and it changes nothing about what the extension does.</p><div class="ways"><div><h3>Send with Ko-fi</h3><p>At <a href="https://ko-fi.com/nananasoft">ko-fi.com/nananasoft</a> you can pay by card, in any amount. “Support this extension (donate)” at the bottom of the window leads to the same page.</p></div></div></div></section>
 </main>
-<footer class="foot"><div class="wrap"><p>Rename Later (Downloads) 1.1.0. Chrome 116 or later. Made by Nanana Soft, Japan. Questions and bug reports: nanana03info@gmail.com.</p><p class="foot__links"><a href="privacy.html#en">Privacy policy</a><a href="https://nanana03.github.io/">Nanana Soft</a><a href="mailto:nanana03info@gmail.com">Write an email</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>Rename Later (Downloads) 1.1.1. Chrome 116 or later. Made by Nanana Soft, Japan. Questions and bug reports: nanana03info@gmail.com.</p><p class="foot__links"><a href="https://chromewebstore.google.com/detail/rename-later-downloads/cgipnegfknbjiakmgpecememilgekfnn">Chrome Web Store</a><a href="privacy.html#en">Privacy policy</a><a href="https://nanana03.github.io/">Nanana Soft</a><a href="mailto:nanana03info@gmail.com">Write an email</a></p></div></footer>
 <script>
 /* 動きは 2 つだけ：帯が引っ込む（N12）／段が横から入る。どちらも reduced-motion で止まる */
 document.documentElement.classList.add('js');
