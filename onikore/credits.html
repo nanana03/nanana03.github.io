@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>おにコレ データの出典 / Onikore Data Sources</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C1A29">
+<link rel="icon" href="./favicon.png" sizes="32x32">
+<style>
+/* Hallmark · genre: editorial · design-system: onikore/design.md · page: credits（見た目は privacy.html と同じ） */
+:root {
+  --color-paper: #0C1A29; --color-card: #13263B; --color-line: #22364C;
+  --color-ink: #E6EEF6; --color-sub: #A3B6C9; --color-accent: #5FA4D6; --color-focus: #FF9500;
+  --color-mark: rgba(95, 164, 214, 0.18);
+  --shield: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 455 435'%3E%3Cpath d='M227 425.4C252.1 425.4 275.3 415.8 293.2 399.8C362.1 330.8 413.1 244.9 439.5 150.5C442.2 142.2 444 131.7 444 120.9C444 76 413.3 38.3 370 27.1C323.9 15.8 277.7 10 227 10C176.3 10 130.1 15.8 84 27.1C40.7 38.3 10 76 10 120.9C10 131.7 11.8 142.2 14.5 150.5C40.9 244.9 91.9 330.8 160.8 399.8C178.7 415.8 201.9 425.4 227 425.4z' fill='%230140FF' stroke='%23F4F8FC' stroke-width='22' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --font-display: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --space-xs: 8px; --space-sm: 14px; --space-md: 22px; --space-lg: 36px; --space-xl: 60px;
+  --gutter: clamp(16px, 4.5vw, 48px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); line-height: 1.9; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+a { color: var(--color-accent); }
+.back { display: flex; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; padding: var(--space-sm) var(--gutter); border-bottom: 1px solid var(--color-line); }
+.back a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--color-sub); text-decoration: none; white-space: nowrap; font-size: 0.9rem; }
+.back a:hover { color: var(--color-ink); }
+.back .mark { font-family: var(--font-display); font-weight: 700; color: var(--color-ink); font-size: 1.1rem; }
+.back .mark i { width: 24px; height: 23px; background: var(--shield) center / contain no-repeat; display: inline-block; }
+.legal { max-width: 720px; margin: 0 auto; padding: var(--space-lg) var(--gutter) var(--space-xl); }
+.legal h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); line-height: 1.35; margin: 0; overflow-wrap: anywhere; }
+.legal h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; margin: 2.4em 0 0.5em; padding-top: 0.9em; border-top: 1px solid var(--color-line); }
+.legal h3 { font-size: 1rem; margin-top: 1.6em; }
+.legal ul { padding-left: 1.3em; }
+.legal li { margin: 0.4em 0; }
+.legal li::marker { color: var(--color-accent); }
+.legal .updated { color: var(--color-sub); font-size: 0.9rem; margin-top: var(--space-xs); }
+.legal strong { background: var(--color-mark); padding: 0 3px; border-radius: 3px; }
+.legal .en { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 3px solid var(--color-accent); }
+</style>
+</head>
+<body>
+<nav class="back" aria-label="おにコレ">
+  <a class="mark" href="./"><i aria-hidden="true"></i>おにコレ</a>
+  <a href="#en">English ↓</a>
+</nav>
+<article class="legal">
+
+<h1>おにコレ データの出典</h1>
+<p class="updated">最終更新日: 2026年12月13日</p>
+
+<p>おにコレのアプリは、次のデータを使っています（アプリの一覧タブのいちばん下からこのページを開けます）。</p>
+
+<h2>地図・県境・標高</h2>
+<ul>
+<li>国道の線: © OpenStreetMap contributors（<a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>）</li>
+<li>都道府県境界: 「国土数値情報（行政区域データ）」（国土交通省）を加工して作成（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>標高: Terrain Tiles — SRTM/GMTED2010 terrain data courtesy of the U.S. Geological Survey</li>
+</ul>
+
+<h2>交差点名の読み（国道ナビの読み上げ）</h2>
+<p>国道ナビが交差点名を読み上げるとき、一部の交差点では、近くにある同じ名前のバス停の読み仮名を使っています。次のバス事業者・自治体が公開している時刻表（GTFS）のデータを、<strong>交差点名の読みとして使うために加工</strong>して利用しています。元のデータの提供者は、この利用について保証や関与をしていません。</p>
+<ul>
+<li>下呂市「下呂市 げろバス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>井笠バスカンパニー「井笠バスカンパニー」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>京福バス「京福バス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>仙北市「仙北市民バス（たっこちゃんバス・スマイルバス）」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>加越能バス「加越能バス（一般路線）」（<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja">CC0 1.0</a>）</li>
+<li>北杜市「北杜市民バス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>名古屋市交通局「名古屋市営バス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>新常磐交通株式会社「新常磐交通」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>日光市「日光市営バス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>日立自動車交通株式会社「文京区コミュニティバス「Bーぐる」」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>明光バス株式会社「明光バス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>東京都交通局・公共交通オープンデータ協議会「都営バス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>株式会社群馬バス「群馬バス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>渋谷区「渋谷区コミュニティバス「ハチ公バス」」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>濃飛乗合自動車（濃飛バス）「濃飛バス（一般路線）」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>甲賀市「甲賀市コミュニティバス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>白山市「白山市コミュニティバス「めぐーる」」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>蒲郡市「蒲郡市コミュニティバス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>青森市営バス「青森市営バス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>青森市委託運行「青森県青森市 コミュニティバス」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+<li>鞆鉄道「鞆鉄道（トモテツバス）」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>）</li>
+</ul>
+
+<section class="en" id="en">
+<h1>Onikore Data Sources</h1>
+<ul>
+<li>National route lines: © OpenStreetMap contributors (ODbL)</li>
+<li>Prefecture boundaries: National Land Numerical Information (MLIT), modified (CC BY 4.0)</li>
+<li>Elevation: Terrain Tiles — SRTM/GMTED2010 terrain data courtesy of the U.S. Geological Survey</li>
+<li>Intersection name readings for voice guidance: bus stop readings from the public GTFS feeds listed above (CC BY 4.0 / CC0 1.0), modified for use as intersection readings. The original providers do not endorse this use.</li>
+</ul>
+</section>
+
+</article>
+</body>
+</html>
