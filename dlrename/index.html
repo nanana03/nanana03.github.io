@@ -267,7 +267,8 @@ html.js .stage.is-in { opacity: 1; transform: none; }
 <section class="wrap" id="faq"><div class="faq"><h2>よくある質問</h2><details><summary>名前を変えないときは、どうすればいいですか？</summary><p>何もしなくてかまいません。窓は数秒で閉じ、ファイルは元の名前のまま保存されます。</p></details><details><summary>窓が自動で出るのを止められますか？</summary><p>止められます。窓の右上の歯車で「ダウンロードが始まったら、この窓を自動で出す」をオフにしてください。アイコンを押せば、いつでも開けます。</p></details><details><summary>Chrome 標準のダウンロードの表示は、どうなりますか？</summary><p>初めはそのまま出ます。設定で「Chrome 標準のダウンロード表示を隠す」をオンにしたときだけ隠れ、オフに戻せば元どおり出ます。</p></details><details><summary>ファイルの名前や中身は、どこかへ送られますか？</summary><p>送られません。この拡張機能は、開発者のサーバーにも第三者にも通信しません。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p></details><details><summary>お金はかかりますか？</summary><p>かかりません。すべての機能を無料で使えます。寄付は任意で、寄付の有無で機能が変わることもありません。</p></details></div></section>
 <section class="wrap" id="donate"><div class="donate"><h2>無料です。<wbr>気に入ったら、応援を</h2><p>この拡張機能は無料で、広告もありません。気に入っていただけたら、寄付で応援していただけるとうれしいです。寄付は義務ではなく、寄付の有無で機能が変わることもありません。</p><div class="ways two"><div><h3>Ko-fi で送る</h3><p><a href="https://ko-fi.com/nananasoft">ko-fi.com/nananasoft</a> から、クレジットカードなどで送れます。金額は自由に入れられます。窓の下の「この拡張機能を支援する（寄付）」も、ここへつながります。</p></div><div><h3>Amazon ギフトカードで送る</h3><ol><li><a href="https://www.amazon.co.jp/dp/B004N3APGO">Amazon の E ギフトカード</a>を開き、金額を選ぶ。</li><li>届け方は「Eメール」を選び、受取人に <b>nanana03info@gmail.com</b> を入れる。</li><li>贈り主の名前とメッセージは、入れても入れなくてもかまいません。</li></ol></div></div></div></section>
 </main>
-<footer class="foot"><div class="wrap"><p>あとから名前変更（ダウンロード）1.1.1。Chrome 116 以上。作っているのは Nanana Soft です。ご質問・不具合のお知らせは nanana03info@gmail.com へ。</p><p class="foot__links"><a href="https://chromewebstore.google.com/detail/rename-later-downloads/cgipnegfknbjiakmgpecememilgekfnn">Chrome ウェブストア</a><a href="privacy.html">プライバシーポリシー</a><a href="https://nanana03.github.io/">Nanana Soft のトップ</a><a href="mailto:nanana03info@gmail.com">メールを書く</a></p></div></footer>
+<footer class="foot"><div class="wrap"><p>あとから名前変更（ダウンロード）1.1.1。Chrome 116 以上。作っているのは Nanana Soft です。ご質問・不具合のお知らせは nanana03info@gmail.com へ。</p><p class="foot__links"><a href="https://chromewebstore.google.com/detail/rename-later-downloads/cgipnegfknbjiakmgpecememilgekfnn">Chrome ウェブストア</a><a href="privacy.html">プライバシーポリシー</a><a href="https://nanana03.github.io/">Nanana Soft のトップ</a><a href="mailto:nanana03info@gmail.com">メールを書く</a></p><p class="site-stats" style="margin:12px 0 0;font-size:12px;line-height:1.6">このサイトは、訪問数を Cloudflare Web Analytics で数えています（cookie は使いません）。</p>
+</div></footer>
 <script>
 /* 動きは 2 つだけ：帯が引っ込む（N12）／段が横から入る。どちらも reduced-motion で止まる */
 document.documentElement.classList.add('js');
@@ -301,5 +302,6 @@ document.documentElement.classList.add('js');
   stages.forEach(s => io.observe(s));
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e61eb11d0ed4ecc8500f568c2f19965"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
