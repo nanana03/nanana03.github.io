@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>いつものバス停 — 開くだけで、つぎのバス</title>
+<meta name="description" content="よく使うバス停を登録しておくと、「つぎのバス」と「あと何分」を大きな文字で出すバス時刻表アプリ。無料・会員登録なし。公共交通オープンデータチャレンジ2026 応募作品。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f1f8f4">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta property="og:title" content="いつものバス停 — 開くだけで、つぎのバス">
+<meta property="og:description" content="「つぎのバス」と「あと何分」を大きな文字で出す、バス時刻表アプリ。">
+<meta property="og:image" content="https://nanana03.github.io/itsumono-busstop/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* Hallmark · genre: playful · macrostructure: Map / Diagram（1 本の路線がページを上から下へ通る） · tone: soft · anchor hue: 165
+ * theme: custom（応募の紹介資料「B 路線図」と同じ・2026-12-23 ユーザー選択）· light / rounded-sans / green · design-system: itsumono-busstop/design.md
+ * nav: N9 edge-aligned · footer: Ft2 inline（終点）· enrichment: 本物の画面写真 5 枚と応募の動画。作り物の端末枠は描かない
+ * 動き：なし（リンクの下線だけ）· pre-emit critique: P5 H4 E4 S5 R5 V4 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-lg); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-base); line-height: 1.85; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; font-style: normal; line-height: 1.4; min-width: 0;
+  word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--color-accent); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+a:active { color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: var(--radius-sm); }
+.nw { display: inline-block; }
+.skip { position: absolute; left: var(--space-md); top: -100px; padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus { top: var(--space-md); }
+
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-sm); }
+.nav a { display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap; color: var(--color-ink); text-decoration: none; font-size: var(--text-sm); }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--color-accent); }
+.nav div { display: flex; gap: var(--space-md); }
+
+/* 始まり */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: center; padding: var(--space-lg) 0 var(--space-xl); }
+.hero .icon { width: clamp(72px, 9vw, 112px); border-radius: 22.4%; }
+.hero h1 { margin-top: var(--space-md); font-size: var(--text-display); line-height: 1.2; white-space: nowrap; }
+.hero .sub { margin-top: var(--space-sm); font-size: var(--text-lg); line-height: 1.7; }
+.get { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
+.get a { display: block; border-radius: var(--radius-sm); }
+.get .play img { width: 161px; height: 62px; max-width: none; margin: -7px 0; }  /* Google の PNG は四方に透明の余白＝その分を詰める（ミチボシと同じ寸法） */
+.get .soon { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.6; }
+.shot { border-radius: var(--radius-shot); overflow: hidden; border: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.shot img { width: 100%; }
+.hero .shot { width: min(100%, 400px); border: 0; background: none; }
+@media (min-width: 56rem) {
+  .hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); padding: var(--space-lg) 0 var(--space-xl); }
+  .hero .shot { justify-self: end; }
+}
+
+/* 路線：右の「いまいる所」から左へ走り、角を曲がって下へ。停留所＝節の見出し、終点＝奥付 */
+.route { position: relative; }
+.turn { height: var(--bend); position: relative; margin-left: calc((var(--stop) - var(--line)) / 2); margin-right: calc(var(--stop) / 2); }
+.turn::before { content: ""; position: absolute; inset: 0 0 -4px; border: solid var(--color-accent); border-width: var(--line) 0 0 var(--line); border-top-left-radius: var(--bend); clip-path: inset(0 2px 2px 0); }  /* 端の 2px を切る＝太さ 0 の辺に髪の毛ほどの線が出るため */
+.turn::after { content: ""; position: absolute; right: calc(var(--stop) / -2); top: calc((var(--line) - var(--stop)) / 2);
+  width: var(--stop); height: var(--stop); border-radius: 50%; background: var(--color-now); border: 5px solid var(--color-ink); }
+.stop { position: relative; padding: var(--space-md) 0 var(--space-2xl) var(--rail); }
+.stop::before { content: ""; position: absolute; left: calc((var(--stop) - var(--line)) / 2); top: 0; bottom: 0; width: var(--line); background: var(--color-accent); }
+.stop > h2 { position: relative; font-size: var(--text-h2); }
+.stop > h2::before { content: ""; position: absolute; left: calc(var(--rail) * -1); top: calc(0.7em - var(--stop) / 2); width: var(--stop); height: var(--stop);
+  border-radius: 50%; background: var(--color-paper); border: 5px solid var(--color-ink); }
+.stop > h2 + * { margin-top: var(--space-lg); }
+.stop p, .care li { word-break: auto-phrase; }
+.stop p { max-width: 36em; }
+.note { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.75; }
+
+/* 登録の順（1 回だけ） */
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.steps h3, .points h3 { font-size: var(--text-h3); }
+.steps .shot { margin-top: var(--space-md); max-width: 400px; }
+@media (min-width: 44rem) {
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--space-lg); align-items: start; }
+  .steps li { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }  /* 見出しが 2 行になる幅でも、3 枚の画面の高さをそろえる */
+}
+
+/* 見やすさ */
+.see { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+.points { display: grid; gap: var(--space-md); }
+.see .shot { max-width: 400px; }
+@media (min-width: 44rem) { .see { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } .see .shot { justify-self: end; } }
+
+.film { max-width: 860px; }
+.film video { width: 100%; aspect-ratio: 16 / 9; background: var(--color-paper-2); border-radius: var(--radius-shot); border: 1px solid var(--color-rule); }
+.film figcaption { margin-top: var(--space-sm); }
+
+/* 使える地域 */
+.rate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-md); }
+.rate b { font-family: var(--font-display); font-size: var(--text-num); line-height: 1.1; color: var(--color-accent); }
+.bar { margin-top: var(--space-md); max-width: 760px; }
+.bar i { display: block; height: 28px; background: linear-gradient(to right, var(--color-accent) 47%, var(--color-ink) 47%); }
+.bar span { display: flex; justify-content: space-between; margin-top: var(--space-2xs); font-size: var(--text-sm); }
+.area > * + p { margin-top: var(--space-md); }
+.more a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; font-size: var(--text-lg); }
+
+.care li { max-width: 36em; padding: var(--space-sm) 0; border-top: 1px solid var(--color-rule); }
+.care li:first-child { border-top: 0; padding-top: 0; }
+
+/* 終点＝奥付 */
+.end { position: relative; padding: 0 0 var(--space-2xl) var(--rail); }
+.end::before { content: ""; position: absolute; left: calc((var(--stop) - var(--line)) / 2); top: 0; height: 0.8em; width: var(--line); background: var(--color-accent); }
+.end h2 { position: relative; font-size: var(--text-h3); }
+.end h2::before { content: ""; position: absolute; left: calc(var(--rail) * -1); top: calc(0.7em - var(--stop) / 2); width: var(--stop); height: var(--stop);
+  border-radius: 50%; background: var(--color-now); border: 5px solid var(--color-ink); }
+.end .mail a { display: inline-flex; align-items: center; min-height: 48px; font-size: var(--text-lg); font-weight: 700; overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 0 var(--space-md); margin-top: var(--space-md); }
+.links a { display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap; font-size: var(--text-sm); }
+.end .note { margin-top: var(--space-md); max-width: 48em; font-size: var(--text-xs); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<div class="wrap">
+<header class="nav">
+  <a href="../">Nanana Soft</a>
+  <div><a href="support.html">使い方</a><a href="areas.html">使える地域</a></div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="t-hero">
+    <div>
+      <img class="icon" src="img/icon-192.png" alt="" width="192" height="192">
+      <h1 id="t-hero">いつものバス停</h1>
+      <p class="sub">開くだけで、つぎのバス。<br><span class="nw">大きな文字の、</span><span class="nw">バス時刻表アプリ</span></p>
+      <!-- 入手先。App Store の公開後にすること：下の 1 行の印を外し、.soon の文を「無料・会員登録なし」だけにする
+           <a href="https://apps.apple.com/jp/app/id6850497353"><img src="../onikore/img/appstore-badge-ja.svg" alt="App Store からダウンロード" width="131" height="48"></a> -->
+      <div class="get">
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.nanabit.itsumonobusstop"><img src="../onikore/img/googleplay-badge-ja.png" alt="Google Play で手に入れよう" width="161" height="62"></a>
+        <p class="soon"><span class="nw">無料・会員登録なし。</span><span class="nw">iPhone・iPad 版は準備中です</span></p>
+      </div>
+    </div>
+    <figure class="shot"><img src="img/top-card.webp" width="737" height="902" fetchpriority="high" alt="アプリのホームの札。王子本町交番から JR駒込駅ゆき。つぎのバス 12:52、あと 14分、そのつぎ 13:16。下に「声で聞く」のボタン。"></figure>
+  </section>
+
+  <div class="route">
+    <div class="turn" aria-hidden="true"></div>
+
+    <section class="stop" aria-labelledby="t-how">
+      <h2 id="t-how">登録は一度だけ。<wbr>次からは、<wbr>開くだけ</h2>
+      <ol class="steps">
+        <li><h3>近くで、さがす</h3><p>地図と番号で出ます</p>
+          <figure class="shot"><img src="img/top-find.webp" width="782" height="707" loading="lazy" alt="「バス停をさがす」の地図。京都駅のまわりのバス停が 1 から 8 の番号で並び、下に「時刻表あり 28・なし 4・1km 以内」と出ている。"></figure></li>
+        <li><h3>行き先を選んで、登録</h3><p>バスの通る道を見て、選べます</p>
+          <figure class="shot"><img src="img/top-choose.webp" width="782" height="707" loading="lazy" alt="「どちらへ行きますか？」の画面。京都駅八条口の乗り場 A から F と、バスの通る道が赤い線で出ている。"></figure></li>
+        <li><h3>開くだけで、つぎのバス</h3><p>文字の入力もいりません</p>
+          <figure class="shot"><img src="img/top-home.webp" width="782" height="707" loading="lazy" alt="アプリのホーム画面。いま 12:38、王子本町交番から JR駒込駅ゆき、つぎのバス 12:52、あと 14分。"></figure></li>
+      </ol>
+    </section>
+
+    <section class="stop" aria-labelledby="t-see">
+      <h2 id="t-see">1つの画面で、<wbr>聞くことは1つ</h2>
+      <div class="see">
+        <ul class="points">
+          <li><h3>時刻がいちばん大きい</h3><p>つぎのバスと、あと何分かを最初に出します</p></li>
+          <li><h3>文字は3段階</h3><p>ふつう・大きい・とても大きい</p></li>
+          <li><h3>声で聞ける</h3><p>つぎのバスと、そのつぎを読み上げます</p></li>
+          <li><h3>電波がなくても見られる</h3><p>時刻表は、登録したときにスマホの中へ</p></li>
+          <li><h3>曜日を気にしなくてよい</h3><p>平日・土曜・休日は、自動で切り替わります</p></li>
+        </ul>
+        <figure class="shot"><img src="img/top-settings.webp" width="782" height="703" loading="lazy" alt="文字の大きさの設定。「ふつう」「大きい」「とても大きい」の 3 つから「大きい」を選んでいる。"></figure>
+      </div>
+    </section>
+
+    <section class="stop" aria-labelledby="t-film">
+      <h2 id="t-film">動画で見る</h2>
+      <figure class="film">
+        <video src="movie.mp4" poster="img/movie-poster.jpg" width="1920" height="1080" controls playsinline preload="none" aria-label="いつものバス停の紹介動画（2分14秒・音声と字幕つき）"></video>
+        <figcaption class="note">2分14秒・音が出ます。声と絵の一部に、生成AIを使っています</figcaption>
+      </figure>
+    </section>
+
+    <section class="stop area" aria-labelledby="t-area">
+      <h2 id="t-area">使える地域</h2>
+      <p class="rate"><b>47%</b><span>全国のバス停のうち、時刻表を出せる割合</span></p>
+      <div class="bar"><i aria-hidden="true"></i><span aria-hidden="true"><span>時刻表あり</span><span>まだない</span></span></div>
+      <p>すべてのバスに対応しているわけではありません。入れる前に、いつも乗るバスの会社があるかを確かめてください。</p>
+      <p class="more"><a href="areas.html">都道府県からさがす</a></p>
+      <p class="note">国土数値情報「バス停留所データ」（国土交通省・2022年度）278,515か所のうち、名前と場所が合う131,697か所（2026年12月22日に計測）。</p>
+    </section>
+
+    <section class="stop" aria-labelledby="t-care">
+      <h2 id="t-care">ご注意</h2>
+      <ul class="care">
+        <li>遅れ・運休・臨時の変更は反映されません。乗る前に、バス停の時刻表やバス会社の案内も確かめてください</li>
+        <li>位置情報は「バス停をさがす」の画面を開いている間だけ使います。いまいる場所の緯度・経度そのものは送りません（一部のバス会社では、約500m単位に丸めた位置を送ります）</li>
+        <li>ホーム画面のいちばん下に、小さな広告が出ます。アプリ内課金はありません</li>
+        <li>バス会社・自治体の公式アプリではありません。お問い合わせは、バス会社ではなく下のアドレスへお願いします</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="end">
+  <h2>お問い合わせ</h2>
+  <p class="mail"><a href="mailto:nanana03info@gmail.com">nanana03info@gmail.com</a></p>
+  <ul class="links">
+    <li><a href="support.html">使い方・よくあるご質問</a></li>
+    <li><a href="privacy.html">プライバシーポリシー</a></li>
+    <li><a href="terms.html">利用規約</a></li>
+    <li><a href="../">Nanana Soft のアプリ</a></li>
+  </ul>
+  <p class="note">公共交通オープンデータチャレンジ2026 応募作品。時刻表は、バス会社・自治体のオープンデータを加工して作っています（<a href="https://nanana03.github.io/itsumono-busstop-data/">会社ごとの出典とライセンス</a>）。画面の例は iPhone のもので、北区コミュニティバス「Kバス」（日立自動車交通株式会社・CC BY 4.0）と、京都市営バスほか京都駅のまわりのバス停です。地図は Apple のマップです（Android では Google マップで表示されます）。</p>
+  <p class="note">© 2026 Nanana　このサイトは、訪問数を Cloudflare Web Analytics で数えています（cookie は使いません）。</p>
+</footer>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e61eb11d0ed4ecc8500f568c2f19965"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

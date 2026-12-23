@@ -1,0 +1,35 @@
+/* いつものバス停の紹介ページ（index.html）の色と字。色＝応募の紹介資料「B 路線図」（2026-12-23 ユーザー選択）と同じ値。
+ * axes：light / rounded-sans / green。使い方・規約など 4 ページの色（アプリの紺と生成り）は、それぞれの :root のまま。 */
+:root {
+  --color-paper:  oklch(97.5% 0.010 165);
+  --color-paper-2: oklch(94.2% 0.018 165);
+  --color-ink:    oklch(26% 0.030 170);
+  --color-muted:  oklch(43% 0.025 170);
+  --color-rule:   oklch(80% 0.020 165);
+  --color-accent: oklch(50% 0.115 165);   /* 路線の線・リンク */
+  --color-now:    oklch(64% 0.190 45);    /* いまいる所・終点の印だけ */
+  --color-focus:  oklch(26% 0.030 170);
+
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif;
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --text-xs: 0.85rem;
+  --text-sm: 0.95rem;
+  --text-base: 1.125rem;                  /* ご年配の方が読むので大きめ */
+  --text-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem);
+  --text-h2: clamp(1.55rem, 1.2rem + 1.6vw, 2.4rem);
+  --text-num: clamp(3.4rem, 2.4rem + 4vw, 5.6rem);
+  --text-display: clamp(2.35rem, 1.1rem + 5.2vw, 5rem);
+
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 20px; --space-lg: 32px;
+  --space-xl: 48px; --space-2xl: 72px; --space-3xl: 112px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --page: 1160px;
+
+  --line: clamp(8px, 1vw, 12px);          /* 路線の太さ */
+  --stop: clamp(26px, 2.6vw, 34px);       /* 停留所の丸 */
+  --rail: clamp(40px, 7vw, 96px);         /* 線から字までの幅 */
+  --bend: clamp(36px, 5vw, 72px);
+  --radius-shot: 14px;
+  --radius-sm: 6px;
+}
