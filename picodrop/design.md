@@ -23,6 +23,7 @@ PicoDrop だけを縛る系。会社トップ・ほかの製品とは別ブラ�
 
 ## 守ること
 - 書いてある事実の正本：値段・無料の範囲・対応する機器＝`秘書室/開発部/PicoDrop/PicoDrop_設計書.md` §9／届いた物の場所＝同 §6／暗号化と、見えるまま残る物＝`~/picodrop/docs/protocol.md`
+- 訪問数のタグ（Cloudflare）は `index.html` と `support.html` だけ。`privacy.html` には入れない（レジストリの決まり）
 - 数字・評判を作らない。画面写真を足すときは、機器の名前に本名や実際の PC 名を写さない
 - リンクを貼ったときの絵＝`img/og.jpg`（元＝`~/picodrop/design/site-og.html`。このフォルダに置いて撮る）
 
