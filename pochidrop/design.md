@@ -1,6 +1,6 @@
-# Design — PicoDrop（`picodrop/`）
+# Design — PochiDrop（`pochidrop/`）
 
-PicoDrop だけを縛る系。会社トップ・ほかの製品とは別ブランドなので似せない。
+PochiDrop だけを縛る系。会社トップ・ほかの製品とは別ブランドなので似せない。
 2026-12-24 ユーザーが 3 案（A 間取り図・B 落とすだけ・C しないこと）から **B** を選んだ。3 案＝`~/picodrop/design/site-proposals/`。
 
 ## 発想

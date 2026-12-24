@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サポート — PochiDrop</title>
+<meta name="description" content="PochiDrop で困ったとき。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F77659">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* PochiDrop の色（tokens.css）。サポートとプライバシーは読むためのページなので、動きは足さない */
+*,*::before,*::after{box-sizing:border-box}html,body{overflow-x:clip}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-coral);color:var(--color-ink);font:500 16px/1.9 var(--font-body);overflow-wrap:anywhere}
+:focus-visible{outline:4px solid var(--color-ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding:18px var(--gutter) var(--space-xl)}
+nav{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-md);align-items:center;margin-bottom:var(--space-md);font-weight:700}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}nav a[aria-current]{text-decoration:none}
+nav .chip{gap:10px;padding:0 18px 0 8px;margin-right:auto;border-radius:999px;background:var(--color-ink);color:var(--color-cream);text-decoration:none}
+.chip img{width:30px;height:30px;border-radius:50%}
+main{background:var(--color-paper);border-radius:var(--radius);padding:clamp(28px,6vw,64px) clamp(20px,5vw,60px)}
+main a{color:var(--color-accent);text-underline-offset:.2em}
+h1{margin:0;font-size:clamp(1.6rem,1.2rem + 1.8vw,2.3rem);line-height:1.35}h2{margin:2.2em 0 .5em;padding-top:1.1em;border-top:2px dotted var(--color-rule);font-size:1.2rem;line-height:1.5}
+h3{margin:1.6em 0 .2em;font-size:1rem}p{margin:.5em 0}ul{margin:.5em 0;padding-left:1.3em}li{margin:.4em 0}.up{color:var(--color-muted);font-size:.9rem}
+dl{margin:.6em 0}dl>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:2px var(--space-md);padding:10px 0;border-bottom:1px solid var(--color-rule)}dt{font-weight:700}dd{margin:0}
+@media(max-width:40rem){dl>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="PochiDrop"><a class="chip" href="./"><img src="img/icon-192.png" alt="" width="30" height="30">PochiDrop</a><a href="support.html" aria-current="page">サポート</a><a href="privacy.html">プライバシー</a></nav>
+<main>
+<h1>サポート</h1>
+<p class="up">最終更新日：2026年12月24日（PochiDrop は公開の準備中です）</p>
+<h2>お問い合わせ</h2>
+<p>不具合やご質問は <a href="mailto:nanana03info@gmail.com">nanana03info@gmail.com</a> へお送りください。送る側と受け取る側の機器の種類（iPhone・Windows など）を書いていただくと、調べやすくなります。</p>
+<h2>相手が見つからないとき</h2>
+<ul><li>両方の機器が、同じ Wi-Fi につながっているか確かめてください。</li><li>両方の機器で PochiDrop を開いてください。iPhone と iPad は、画面に出している間だけ受け取れます。</li><li>iPhone・iPad は「設定」→「プライバシーとセキュリティ」→「ローカルネットワーク」、Mac は「システム設定」の同じ名前の場所で、PochiDrop がオンか見てください。</li><li>お店や会社の Wi-Fi、家の来客用の Wi-Fi では、機器どうしの通信が止められていることがあります。その場合は送れません。</li></ul>
+<h2>届いた物の場所</h2>
+<dl><div><dt>iPhone・iPad</dt><dd>写真と動画は写真アプリ。ほかは「ファイル」アプリの PochiDrop の「受け取り」</dd></div><div><dt>Android</dt><dd>写真と動画は写真アプリ。ほかは「ダウンロード」の中の「受け取り」</dd></div><div><dt>Windows・Mac</dt><dd>「ダウンロード」の中の「受け取り」。窓の「受け取る場所を変える」で変えられます</dd></div></dl>
+<h2>よくあるご質問</h2>
+<h3>登録を解除したい</h3>
+<p>スマホは相手のタイルを長押し、パソコンは右クリックで「登録を解除」を選びます。</p>
+<h3>4 桁の数字が合いません</h3>
+<p>「許可」を押さずに、はじめからやり直してください。何度やっても合わないときは、その Wi-Fi では登録しないでください。</p>
+<h3>2 台目を登録できません</h3>
+<p>スマホと iPad の無料版は、登録できる相手が 1 台です。Pro（買い切り）で何台でも登録できます。Windows と Mac は、無料で何台でも登録できます。</p>
+<h3>外出先から家のパソコンへ送れますか</h3>
+<p>送れません。PochiDrop は、同じ Wi-Fi の中だけで動きます。</p>
+<p class="up">このサイトは、訪問数を Cloudflare Web Analytics で数えています（cookie は使いません）。</p>
+</main>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e61eb11d0ed4ecc8500f568c2f19965"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

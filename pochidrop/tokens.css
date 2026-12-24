@@ -1,4 +1,4 @@
-/* PicoDrop — サイトの値（index.html・privacy.html・support.html が読む）。
+/* PochiDrop — サイトの値（index.html・privacy.html・support.html が読む）。
  * 色はアイコン（~/picodrop/design/icon/icon.svg）とアプリの画面（~/picodrop/pc/app/style.css）の値そのまま。OKLCH に直さない例外＝製品の色そのもの。 */
 :root {
   --color-coral: #F77659;        /* 地。アイコンの地の色 */
