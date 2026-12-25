@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#F77659">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="alternate" hreflang="ja" href="https://nanana03.github.io/pochidrop/">
+<link rel="alternate" hreflang="en" href="https://nanana03.github.io/pochidrop/en/">
+<link rel="alternate" hreflang="x-default" href="https://nanana03.github.io/pochidrop/en/">
 <meta property="og:title" content="PochiDrop — 落とすだけ。">
 <meta property="og:description" content="同じ Wi-Fi にある、自分の機器どうしでファイルを送るアプリ。">
 <meta property="og:image" content="https://nanana03.github.io/pochidrop/img/og.jpg">
@@ -69,6 +72,7 @@ footer .stats{margin-top:var(--space-sm);font-size:.78rem}footer .meta>*{display
 @media(max-width:60rem){.play{grid-template-columns:minmax(0,1fr)}.page section{grid-template-columns:minmax(0,1fr)}.pile{height:auto;padding:10px 0 48px}.sheet{width:min(52vw,250px)}}
 @media(max-width:40rem){.hero{padding-top:88px}.tile{height:158px;padding:10px;border-radius:24px}.tile b{font-size:.94rem}.tile small{font-size:.8rem}.tile svg{left:10px;top:12px}.rows>div{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tile.done .fill{transition-duration:1ms}}
+.lang{position:absolute;z-index:4;top:18px;right:var(--gutter);min-height:44px;display:inline-flex;align-items:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -78,6 +82,7 @@ footer .stats{margin-top:var(--space-sm);font-size:.78rem}footer .meta>*{display
 <symbol id="ph" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11.4 18.6h1.2"/></symbol>
 </defs></svg>
 <header class="chip"><img src="img/icon-192.png" alt="" width="30" height="30">PochiDrop</header>
+<a class="lang" href="en/" lang="en" hreflang="en">English</a>
 <div class="wrap">
 <main>
 <section class="hero">
