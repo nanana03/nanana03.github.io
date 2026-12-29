@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How encryption works — PochiDrop</title>
+<meta name="description" content="How PochiDrop protects the files you send: the methods it uses, and what it doesn’t protect.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F77659">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+/* PochiDrop の色（tokens.css）。サポートとプライバシーは読むためのページなので、動きは足さない */
+*,*::before,*::after{box-sizing:border-box}html,body{overflow-x:clip}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-coral);color:var(--color-ink);font:500 16px/1.7 var(--font-body);overflow-wrap:anywhere}
+:focus-visible{outline:4px solid var(--color-ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding:18px var(--gutter) var(--space-xl)}
+nav{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-md);align-items:center;margin-bottom:var(--space-md);font-weight:700}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}nav a[aria-current]{text-decoration:none}
+nav .chip{gap:10px;padding:0 18px 0 8px;margin-right:auto;border-radius:999px;background:var(--color-ink);color:var(--color-cream);text-decoration:none}
+.chip img{width:30px;height:30px;border-radius:50%}
+main{background:var(--color-paper);border-radius:var(--radius);padding:clamp(28px,6vw,64px) clamp(20px,5vw,60px)}
+main a{color:var(--color-accent);text-underline-offset:.2em}
+h1{margin:0;font-size:clamp(1.6rem,1.2rem + 1.8vw,2.3rem);line-height:1.35}h2{margin:2.2em 0 .5em;padding-top:1.1em;border-top:2px dotted var(--color-rule);font-size:1.2rem;line-height:1.5}
+h3{margin:1.6em 0 .2em;font-size:1rem}p{margin:.5em 0}ul{margin:.5em 0;padding-left:1.3em}li{margin:.4em 0}.up{color:var(--color-muted);font-size:.9rem}
+dl{margin:.6em 0}dl>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:2px var(--space-md);padding:10px 0;border-bottom:1px solid var(--color-rule)}dt{font-weight:700}dd{margin:0}
+@media(max-width:40rem){dl>div{grid-template-columns:minmax(0,1fr)}}
+.nb{white-space:nowrap}
+/* 式だけは等幅。長い行は折り返す */
+code{font:500 .9em/1.6 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}pre{margin:.7em 0;padding:14px 16px;border-radius:14px;background:var(--color-cream);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+ol{margin:.5em 0;padding-left:1.5em}.nb{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="PochiDrop"><a class="chip" href="./"><img src="../img/icon-192.png" alt="" width="30" height="30">PochiDrop</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="../encryption.html" lang="ja">日本語</a></nav>
+<main>
+<h1>How encryption works</h1>
+<p class="up">Last updated: December 30, 2026</p>
+<p>PochiDrop encrypts file contents and file names, and sends them directly from one device to the other. Only the two devices that added each other can open them. This page publishes exactly how that works.</p>
+<h2>Methods used</h2>
+<p>Every cryptographic algorithm is a published standard. We did not create our own. The steps that combine them to add devices and send files are ours, and they are fully described in “Details” below.</p>
+<dl><div><dt>X25519</dt><dd>Creates a secret that only the two devices know (<span class="nb">RFC 7748</span>)</dd></div><div><dt>HKDF, SHA-256</dt><dd>Creates a key for each file from that secret (<span class="nb">RFC 5869</span>, <span class="nb">FIPS 180-4</span>)</dd></div><div><dt>AES-256-GCM</dt><dd>Encrypts contents and names, and detects changes (<span class="nb">NIST SP 800-38D</span>)</dd></div><div><dt>HMAC</dt><dd>Checks that a request comes from a device you added (<span class="nb">RFC 2104</span>)</dd></div></dl>
+<h2>When you add a device</h2>
+<ol><li>The two devices show each other their public keys. Private keys never leave the device.</li><li>Both screens show the same 4-digit number. If someone is in between, the numbers differ. The chance that they match by luck is 1 in 10,000.</li><li>Check that the numbers match, then press “Allow” on the device that was asked.</li></ol>
+<p>If the numbers don’t match, don’t press “Allow”. If the other device was added on the device that asked, remove it there too.</p>
+<h2>When you send</h2>
+<ul><li>A new key is made for every file.</li><li>Contents are encrypted in 4 MB pieces. If a piece is changed, reordered or missing, the receiving device notices and doesn’t keep the file.</li><li>There is no way to send without encryption.</li></ul>
+<h2>What isn’t protected</h2>
+<ul><li>Someone on the same <span class="nb">Wi-Fi</span> may be able to see a device’s name, type and ID number, the approximate size of a file, and when it was sent.</li><li>The secret shared by two devices stays the same, even if you add them again. If it is stolen from a device, traffic recorded earlier can be opened too.</li><li>If someone records a file being sent to a computer and sends the same data again within 5 minutes, a second copy of the file may arrive. They can’t read it.</li></ul>
+<h2>Details</h2>
+<p>This part is for engineers. “picodrop” in the formulas is a fixed string used inside the app. A is the device that asks to add, and B is the device that is asked.</p>
+<h3>The shared secret</h3>
+<pre><code>secret = HKDF-SHA256(
+  ikm  = X25519(my private key, their public key),
+  salt = "picodrop-v1",
+  info = "pair:" + smaller ID + ":" + larger ID,
+  length = 32 bytes)</code></pre>
+<p>An ID is 16 random bytes chosen by each device, written in hexadecimal.</p>
+<h3>The 4-digit number</h3>
+<p>B first sends only a commitment to its random value Rb, and shows Rb after it receives A’s random value Ra. A checks that Rb fits the commitment. Neither value can be chosen again later, so someone in between can’t make the numbers match.</p>
+<pre><code>commit = SHA-256("commit:" + Rb + ":" + public key of B + ":" + public key of A)</code></pre>
+<pre><code>h = SHA-256("code2:" + secret + ":" + Ra + ":" + Rb)
+code = (first 4 bytes of h, big-endian) mod 10000</code></pre>
+<p>Ra and Rb are 16 random bytes each. Keys, random values and the secret are joined as hexadecimal text.</p>
+<h3>File keys</h3>
+<pre><code>key = HKDF-SHA256(
+  ikm  = secret,
+  salt = 16 random bytes,
+  info = "picodrop-v2:" + use + ":" + sender ID,
+  length = 32 bytes)
+use = "meta" (file name and size) or "file" (contents)</code></pre>
+<h3>Encrypted boxes</h3>
+<pre><code>box   = nonce (12 bytes) + ciphertext + tag (16 bytes)
+nonce = 7 zero bytes
+      + box number (4 bytes, big-endian, from 0)
+      + 1 byte: 1 if last box, else 0</code></pre>
+<p>Contents are split into boxes of 4,194,304 bytes. An empty file is still one box. The name and size are sent as JSON in one box.</p>
+<h3>Checking requests</h3>
+<pre><code>signature = HMAC-SHA256(secret,
+  method + "\n" + path + "\n" + sender ID + "\n" + time in ms + "\n"
+  + size + "\n" + SHA-256 of the body or file info)</code></pre>
+<p>If a request has no size or body, that part is left empty. The receiving device refuses requests whose time differs by more than 5 minutes.</p>
+<h2>Contact</h2>
+<p>If you find a weakness, please let us know. Nanana Soft: <a href="mailto:nanana03info@gmail.com">nanana03info@gmail.com</a></p>
+</main>
+</div>
+</body>
+</html>

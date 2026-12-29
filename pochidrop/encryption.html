@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗号の仕組み — PochiDrop</title>
+<meta name="description" content="PochiDrop がファイルをどう守って送るか。使っている方式と、守れないもの。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F77659">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* PochiDrop の色（tokens.css）。サポートとプライバシーは読むためのページなので、動きは足さない */
+*,*::before,*::after{box-sizing:border-box}html,body{overflow-x:clip}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-coral);color:var(--color-ink);font:500 16px/1.9 var(--font-body);overflow-wrap:anywhere}
+:focus-visible{outline:4px solid var(--color-ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding:18px var(--gutter) var(--space-xl)}
+nav{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-md);align-items:center;margin-bottom:var(--space-md);font-weight:700}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:.25em}nav a[aria-current]{text-decoration:none}
+nav .chip{gap:10px;padding:0 18px 0 8px;margin-right:auto;border-radius:999px;background:var(--color-ink);color:var(--color-cream);text-decoration:none}
+.chip img{width:30px;height:30px;border-radius:50%}
+main{background:var(--color-paper);border-radius:var(--radius);padding:clamp(28px,6vw,64px) clamp(20px,5vw,60px)}
+main a{color:var(--color-accent);text-underline-offset:.2em}
+h1{margin:0;font-size:clamp(1.6rem,1.2rem + 1.8vw,2.3rem);line-height:1.35}h2{margin:2.2em 0 .5em;padding-top:1.1em;border-top:2px dotted var(--color-rule);font-size:1.2rem;line-height:1.5}
+h3{margin:1.6em 0 .2em;font-size:1rem}p{margin:.5em 0}ul{margin:.5em 0;padding-left:1.3em}li{margin:.4em 0}.up{color:var(--color-muted);font-size:.9rem}
+dl{margin:.6em 0}dl>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:2px var(--space-md);padding:10px 0;border-bottom:1px solid var(--color-rule)}dt{font-weight:700}dd{margin:0}
+@media(max-width:40rem){dl>div{grid-template-columns:minmax(0,1fr)}}
+/* 式だけは等幅。長い行は折り返す */
+code{font:500 .9em/1.6 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}pre{margin:.7em 0;padding:14px 16px;border-radius:14px;background:var(--color-cream);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+ol{margin:.5em 0;padding-left:1.5em}.nb{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="PochiDrop"><a class="chip" href="./"><img src="img/icon-192.png" alt="" width="30" height="30">PochiDrop</a><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a></nav>
+<main>
+<h1>暗号の仕組み</h1>
+<p class="up">最終更新日：2026年12月30日</p>
+<p>PochiDrop は、ファイルの中身と名前を暗号化して、機器から機器へ直接送ります。開けられるのは、登録し合った 2 台だけです。このページでは、その手順をそのまま公開しています。</p>
+<h2>使っている方式</h2>
+<p>暗号の方式は、どれも公開されている標準です。独自の暗号は作っていません。標準の方式を組み合わせた、登録と送り方の手順は私たちが決めたもので、「手順の詳細」に全部書いています。</p>
+<dl><div><dt>X25519</dt><dd>2 台だけの秘密を作る（<span class="nb">RFC 7748</span>）</dd></div><div><dt>HKDF・SHA-256</dt><dd>秘密から、ファイルごとの鍵を作る（<span class="nb">RFC 5869</span>・<span class="nb">FIPS 180-4</span>）</dd></div><div><dt>AES-256-GCM</dt><dd>中身と名前を暗号化し、書き換えに気づく（<span class="nb">NIST SP 800-38D</span>）</dd></div><div><dt>HMAC</dt><dd>登録した相手からの頼みかを確かめる（<span class="nb">RFC 2104</span>）</dd></div></dl>
+<h2>登録するとき</h2>
+<ol><li>2 台が、それぞれの公開鍵を見せ合います。秘密の鍵は、機器の外に出ません。</li><li>両方の画面に、同じ 4 桁の数字が出ます。だれかが間に入っていると、数字が食い違います。偶然に合うのは 1 万回に 1 回です。</li><li>数字が同じことを確かめて、頼まれた側で「許可」を押します。</li></ol>
+<p>数字が違うときは、「許可」を押さないでください。頼んだ側に相手が登録されていたら、その登録も解除してください。</p>
+<h2>送るとき</h2>
+<ul><li>鍵は、ファイルごとに新しく作ります。</li><li>中身は 4 MB ずつ暗号化します。途中の書き換え・入れ替え・抜き取りがあれば、受け取る側が気づき、そのファイルを残しません。</li><li>暗号化せずに送る形はありません。</li></ul>
+<h2>守れないもの</h2>
+<ul><li>機器の名前・種類・番号、ファイルのおおよその大きさ、送った時刻は、同じ Wi-Fi の人に見えることがあります。</li><li>2 台の秘密は、登録し直しても変わりません。機器から秘密を盗まれると、前に録られていた通信も開けられます。</li><li>パソコンへ送った通信を録って 5 分以内にそのまま送り直されると、同じファイルがもう 1 つ届くことがあります。中身は読まれません。</li></ul>
+<h2>手順の詳細</h2>
+<p>技術者向けの説明です。式の中の「picodrop」は、アプリの中で使っている決まった文字です。A は登録を頼む側、B は頼まれる側です。</p>
+<h3>2 台の秘密</h3>
+<pre><code>secret = HKDF-SHA256(
+  ikm  = X25519(my private key, their public key),
+  salt = "picodrop-v1",
+  info = "pair:" + smaller ID + ":" + larger ID,
+  length = 32 bytes)</code></pre>
+<p>ID は機器ごとの 16 バイトの乱数で、16 進の文字で書きます。</p>
+<h3>4 桁の数字</h3>
+<p>B は先に自分の乱数 Rb の印（commit）だけを送り、A の乱数 Ra を受け取ってから Rb を見せます。A は Rb が印と合うかを確かめます。後から乱数を選び直せないので、間に入った人は数字をそろえられません。</p>
+<pre><code>commit = SHA-256("commit:" + Rb + ":" + public key of B + ":" + public key of A)</code></pre>
+<pre><code>h = SHA-256("code2:" + secret + ":" + Ra + ":" + Rb)
+code = (first 4 bytes of h, big-endian) mod 10000</code></pre>
+<p>Ra と Rb は 16 バイトの乱数です。鍵・乱数・秘密は、16 進の文字にしてつなぎます。</p>
+<h3>ファイルの鍵</h3>
+<pre><code>key = HKDF-SHA256(
+  ikm  = secret,
+  salt = 16 random bytes,
+  info = "picodrop-v2:" + use + ":" + sender ID,
+  length = 32 bytes)
+use = "meta" (file name and size) or "file" (contents)</code></pre>
+<h3>包み方</h3>
+<pre><code>box   = nonce (12 bytes) + ciphertext + tag (16 bytes)
+nonce = 7 zero bytes
+      + box number (4 bytes, big-endian, from 0)
+      + 1 byte: 1 if last box, else 0</code></pre>
+<p>中身は 4,194,304 バイトごとに 1 つの包みにします。空のファイルも包み 1 つです。名前と大きさは JSON にして、包み 1 つで送ります。</p>
+<h3>頼みの確かめ</h3>
+<pre><code>signature = HMAC-SHA256(secret,
+  method + "\n" + path + "\n" + sender ID + "\n" + time in ms + "\n"
+  + size + "\n" + SHA-256 of the body or file info)</code></pre>
+<p>大きさや本文が無い頼みでは、そこを空にします。受け取る側は、時刻のずれが 5 分を超える頼みを断ります。</p>
+<h2>お問い合わせ</h2>
+<p>弱い所を見つけたときは、お知らせください。Nanana Soft：<a href="mailto:nanana03info@gmail.com">nanana03info@gmail.com</a></p>
+</main>
+</div>
+</body>
+</html>
