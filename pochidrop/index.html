@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PochiDrop — 落とすだけ。自分の機器どうしでファイルを送る</title>
-<meta name="description" content="同じ Wi-Fi にある、自分の機器どうしでファイルを送るアプリ。iPhone・iPad・Android・Windows・Mac。アカウントなし、クラウドなし。公開の準備中です。">
+<meta name="description" content="同じ Wi-Fi にある、自分の機器どうしでファイルを送るアプリ。iPhone・iPad・Windows・Mac（Android は準備中）。アカウントなし、クラウドなし。">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F77659">
 <link rel="icon" href="favicon.png">
@@ -73,6 +73,12 @@ footer .stats{margin-top:var(--space-sm);font-size:.78rem}footer .meta>*{display
 @media(max-width:40rem){.hero{padding-top:88px}.tile{height:158px;padding:10px;border-radius:24px}.tile b{font-size:.94rem}.tile small{font-size:.8rem}.tile svg{left:10px;top:12px}.rows>div{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tile.done .fill{transition-duration:1ms}}
 .lang{position:absolute;z-index:4;top:18px;right:var(--gutter);min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.foot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-md) clamp(20px,4vw,64px);align-items:start;margin-top:var(--space-lg)}.hero .foot .lede{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:8px 28px;border-radius:999px;background:var(--color-ink);color:var(--color-cream);font-weight:700;font-size:1.15rem;line-height:1.3;text-decoration:none}
+.btn svg{width:26px;height:26px;flex:none}.btn:active{transform:translateY(2px)}@media(hover:hover){.btn:hover{background:var(--color-accent)}}
+.now .spec{font-size:.92rem;margin-top:8px}.now .rest{margin-top:4px;font-size:.95rem}.now .rest a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;font-weight:700}.now [hidden]{display:none!important}
+.warn summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.25em}.warn p{max-width:36em}
+@media(max-width:60rem){.foot{grid-template-columns:minmax(0,1fr)}}@media(max-width:40rem){.now .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -95,16 +101,19 @@ footer .stats{margin-top:var(--space-sm);font-size:.78rem}footer .meta>*{display
       <button class="tile" type="button"><i class="fill"></i><svg class="i"><use href="#ph"/></svg><b>iPhone</b><small>ここへ</small></button>
     </div>
   </div>
-  <p class="lede">PochiDrop は、同じ Wi-Fi にある自分の機器どうしでファイルを送るアプリです。いま公開の準備をしています。</p>
+  <div class="foot"><p class="lede">PochiDrop は、同じ Wi-Fi にある自分の機器どうしでファイルを送るアプリです。</p>
+  <div class="now"><a class="btn" id="get" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-win-x64-setup.exe"><svg class="i" aria-hidden="true"><use id="getIcon" href="#pc"/></svg><span id="getName">Windows 版をダウンロード</span></a><p class="spec" id="getSpec">Windows 10・11（64 ビット）・155 MB・無料</p>
+  <p class="rest">ほかの機器： <a data-os="win" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-win-x64-setup.exe" hidden>Windows</a><a data-os="mac" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-mac-arm64.zip">Mac</a><a data-os="ios" href="https://apps.apple.com/app/id6851765683">iPhone・iPad</a></p>
+  <details class="warn" id="getWarn"><summary>Windows の警告が出たとき</summary><p>新しいアプリで、まだ署名が無いため、「Windows によって PC が保護されました」と出ることがあります。「詳細情報」を押して「実行」を選ぶと、続けられます。Windows 11 の「スマート アプリ コントロール」が有効な PC では、開けません。</p></details></div></div>
 </section>
 <div class="page">
   <section><h2>見比べるのは、<span class="nb">1 回だけ。</span></h2><div><p>はじめての相手とは、両方の画面に同じ 4 桁が出ます。合っていれば「許可」。次からは確認なしで届きます。</p><p class="code">8962</p><p class="sub">登録していない機器からは受け取りません。</p></div></section>
   <section><h2>届いた物は、いつもの場所に。</h2><div><dl class="rows"><div><dt>iPhone・iPad</dt><dd>写真と動画は写真アプリ、ほかは「ファイル」アプリ</dd></div><div><dt>Android</dt><dd>写真と動画は写真アプリ、ほかは「ダウンロード」の中の「受け取り」</dd></div><div><dt>Windows・Mac</dt><dd>「ダウンロード」の中の「受け取り」（変えられます）</dd></div></dl><p class="sub">名前も画質もそのまま。同じ名前があれば (2) を付けて、上書きしません。</p></div></section>
   <section><h2>外を通らない。</h2><div><p>中身は暗号化して、機器から機器へ直接送ります。アカウントも広告もありません。</p><p class="sub">iPhone と iPad が受け取れるのは、PochiDrop を開いている間だけです。両方の機器が、同じ Wi-Fi につながっている必要があります。</p></div></section>
-  <section><h2>パソコンは無料。スマホも、<span class="nb">相手 1 台</span>なら無料。</h2><div><p class="yen">100 円</p><p>スマホと iPad で 2 台目からも登録したいときの、買い切りの Pro です（予定の値段）。</p><p class="sub">iPhone・iPad と Android では、別々に買う形です。</p></div></section>
+  <section><h2>パソコンは無料。スマホも、<span class="nb">相手 1 台</span>なら無料。</h2><div><p class="yen">100 円</p><p>スマホと iPad で 2 台目からも登録したいときの、買い切りの Pro です。</p><p class="sub">iPhone・iPad と Android では、別々に買う形です。</p></div></section>
 </div>
 </main>
-<footer><p class="say">つかんで、落とす。それで届く。</p><div class="meta"><span>iPhone・iPad・Android・Windows・Mac（公開準備中）</span><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a><a href="mailto:nanana03info@gmail.com">お問い合わせ</a><a href="../">Nanana Soft</a></div>
+<footer><p class="say">つかんで、落とす。それで届く。</p><div class="meta"><span>iPhone・iPad・Windows・Mac（Android は準備中）</span><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a><a href="mailto:nanana03info@gmail.com">お問い合わせ</a><a href="../">Nanana Soft</a></div>
   <p class="stats">このサイトは、訪問数を Cloudflare Web Analytics で数えています（cookie は使いません）。</p></footer>
 </div>
 <script>
@@ -128,6 +137,12 @@ const end=e=>{if(!p0)return;p0=null;sheet.classList.remove('held');const h=e.typ
   if(h)return drop(h,x,y);tiles.forEach(t=>t.classList.remove('over'));sheet.style.transform='';if(!calm&&(x||y))sheet.animate([{transform:T(x,y,-4)},{transform:'none'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'})};
 sheet.addEventListener('pointerup',end);sheet.addEventListener('pointercancel',end);
 tiles.forEach(t=>t.addEventListener('click',()=>drop(t)));
+</script>
+<script>
+// 開いた機器に合うボタンを 1 つだけ出す。見分けられないときは、はじめに書いてある物のまま
+{const D={"win": {"url": "https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-win-x64-setup.exe", "go": "Windows 版をダウンロード", "icon": "#pc", "spec": "Windows 10・11（64 ビット）・155 MB・無料"}, "mac": {"url": "https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-mac-arm64.zip", "go": "Mac 版をダウンロード", "icon": "#pc", "spec": "macOS 13 以降・Apple シリコン・160 MB・無料"}, "ios": {"url": "https://apps.apple.com/app/id6851765683", "go": "App Store で入れる", "icon": "#ph", "spec": "無料"}, "android": {"url": null, "spec": "Android 版は準備中です。"}},u=navigator.userAgent,os=/iPhone|iPad/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':/Windows/.test(u)?'win':'',d=D[os],q=s=>document.querySelector(s);
+if(d){const b=q('#get');b.hidden=!d.url;if(d.url){b.href=d.url;q('#getName').textContent=d.go;q('#getIcon').setAttribute('href',d.icon)}q('#getSpec').textContent=d.spec;
+q('#getWarn').hidden=os!=='win'||!d.url;document.querySelectorAll('[data-os]').forEach(e=>e.hidden=e.dataset.os===os)}}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e61eb11d0ed4ecc8500f568c2f19965"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
