@@ -102,8 +102,8 @@ footer .stats{margin-top:var(--space-sm);font-size:.78rem}footer .meta>*{display
     </div>
   </div>
   <div class="foot"><p class="lede">PochiDrop は、同じ Wi-Fi にある自分の機器どうしでファイルを送るアプリです。</p>
-  <div class="now"><a class="btn" id="get" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-win-x64-setup.exe"><svg class="i" aria-hidden="true"><use id="getIcon" href="#pc"/></svg><span id="getName">Windows 版をダウンロード</span></a><p class="spec" id="getSpec">Windows 10・11（64 ビット）・155 MB・無料</p>
-  <p class="rest">ほかの機器： <a data-os="win" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-win-x64-setup.exe" hidden>Windows</a><a data-os="mac" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-mac-arm64.zip">Mac</a><a data-os="ios" href="https://apps.apple.com/app/id6851765683">iPhone・iPad</a></p>
+  <div class="now"><a class="btn" id="get" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.1/PochiDrop-1.0.1-win-x64-setup.exe"><svg class="i" aria-hidden="true"><use id="getIcon" href="#pc"/></svg><span id="getName">Windows 版をダウンロード</span></a><p class="spec" id="getSpec">Windows 10・11（64 ビット）・155 MB・無料</p>
+  <p class="rest">ほかの機器： <a data-os="win" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.1/PochiDrop-1.0.1-win-x64-setup.exe" hidden>Windows</a><a data-os="mac" href="https://github.com/nanana03/pochidrop-release/releases/download/v1.0.1/PochiDrop-1.0.1-mac-arm64.zip">Mac</a><a data-os="ios" href="https://apps.apple.com/app/id6851765683">iPhone・iPad</a></p>
   <details class="warn" id="getWarn"><summary>Windows の警告が出たとき</summary><p>新しいアプリで、まだ署名が無いため、「Windows によって PC が保護されました」と出ることがあります。「詳細情報」を押して「実行」を選ぶと、続けられます。Windows 11 の「スマート アプリ コントロール」が有効な PC では、開けません。</p></details></div></div>
 </section>
 <div class="page">
@@ -140,7 +140,7 @@ tiles.forEach(t=>t.addEventListener('click',()=>drop(t)));
 </script>
 <script>
 // 開いた機器に合うボタンを 1 つだけ出す。見分けられないときは、はじめに書いてある物のまま
-{const D={"win": {"url": "https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-win-x64-setup.exe", "go": "Windows 版をダウンロード", "icon": "#pc", "spec": "Windows 10・11（64 ビット）・155 MB・無料"}, "mac": {"url": "https://github.com/nanana03/pochidrop-release/releases/download/v1.0.0/PochiDrop-1.0.0-mac-arm64.zip", "go": "Mac 版をダウンロード", "icon": "#pc", "spec": "macOS 13 以降・Apple シリコン・160 MB・無料"}, "ios": {"url": "https://apps.apple.com/app/id6851765683", "go": "App Store で入れる", "icon": "#ph", "spec": "無料"}, "android": {"url": null, "spec": "Android 版は準備中です。"}},u=navigator.userAgent,os=/iPhone|iPad/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':/Windows/.test(u)?'win':'',d=D[os],q=s=>document.querySelector(s);
+{const D={"win": {"url": "https://github.com/nanana03/pochidrop-release/releases/download/v1.0.1/PochiDrop-1.0.1-win-x64-setup.exe", "go": "Windows 版をダウンロード", "icon": "#pc", "spec": "Windows 10・11（64 ビット）・155 MB・無料"}, "mac": {"url": "https://github.com/nanana03/pochidrop-release/releases/download/v1.0.1/PochiDrop-1.0.1-mac-arm64.zip", "go": "Mac 版をダウンロード", "icon": "#pc", "spec": "macOS 13 以降・Apple シリコン・161 MB・無料"}, "ios": {"url": "https://apps.apple.com/app/id6851765683", "go": "App Store で入れる", "icon": "#ph", "spec": "無料"}, "android": {"url": null, "spec": "Android 版は準備中です。"}},u=navigator.userAgent,os=/iPhone|iPad/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':/Mac/.test(u)?'mac':/Windows/.test(u)?'win':'',d=D[os],q=s=>document.querySelector(s);
 if(d){const b=q('#get');b.hidden=!d.url;if(d.url){b.href=d.url;q('#getName').textContent=d.go;q('#getIcon').setAttribute('href',d.icon)}q('#getSpec').textContent=d.spec;
 q('#getWarn').hidden=os!=='win'||!d.url;document.querySelectorAll('[data-os]').forEach(e=>e.hidden=e.dataset.os===os)}}
 </script>
